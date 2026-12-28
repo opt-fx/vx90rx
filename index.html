@@ -1,0 +1,2890 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VX90rx</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2222%22%20fill%3D%22%2317181b%22/%3E%3Crect%20x%3D%222.5%22%20y%3D%222.5%22%20width%3D%2295%22%20height%3D%2295%22%20rx%3D%2221.5%22%20fill%3D%22none%22%20stroke%3D%22%232c2e33%22%20stroke-width%3D%221%22/%3E%3Cg%20id%3D%22art%22%20transform%3D%22translate%2850%2050%29%20scale%281.18%29%20translate%28-50%20-50%29%22%3E%3CclipPath%20id%3D%22sun%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2237%22/%3E%3C/clipPath%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2237%22%20fill%3D%22%23d9cfae%22/%3E%3Cg%20clip-path%3D%22url%28%23sun%29%22%3E%3Crect%20x%3D%2210%22%20y%3D%2255.64%22%20width%3D%2280%22%20height%3D%221.76%22%20fill%3D%22%2317181b%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2262.69%22%20width%3D%2280%22%20height%3D%222.64%22%20fill%3D%22%2317181b%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2270.09%22%20width%3D%2280%22%20height%3D%223.52%22%20fill%3D%22%2317181b%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2277.84%22%20width%3D%2280%22%20height%3D%224.58%22%20fill%3D%22%2317181b%22/%3E%3C/g%3E%3Cpath%20d%3D%22M23.00%2052.00%20L35.00%2030.00%20V52.00%20L47.00%2030.00%20V52.00%20L59.00%2030.00%20V52.00%20L71.00%2030.00%20V52.00%20L77.00%2041.00%22%20fill%3D%22none%22%20stroke%3D%22%2317181b%22%20stroke-width%3D%223.4%22%20stroke-linejoin%3D%22miter%22%20stroke-linecap%3D%22butt%22/%3E%3C/g%3E%3C/svg%3E%0A">
+<link rel="manifest" href="manifest.webmanifest">
+<script>/* catch Chrome's install offer as early as possible: it can arrive before the rest of the page has loaded */ try { addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.earlyInstall = e; }); } catch (e) {}</script>
+<meta name="theme-color" content="#17181b">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="VX90rx">
+<style>
+/* VX90rx: laid out like S700rx and dressed the same */
+:root { --page:#a4a39d; --bg:#a4a39d; --panel:#d5d4ce; --edge:#8e8d85; --strip:#6b695f; --stripink:#f4f3ee; --ink:#2a2824; --quiet:#5f5c54; --field:#e7e6e1; --btn:#cfcec8;
+  --accent:#a3281f; --lcd:#1c1b17; --lcdink:#f2c230; --good:#3f7d3a; color-scheme:light; }
+* { box-sizing:border-box; }
+html { background:var(--page); }
+body { margin:0 auto; max-width:1440px; min-height:100vh; background:var(--bg); color:var(--ink); font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; font-weight:500; }
+main { padding:16px 20px 28px; }
+header { display:flex; align-items:baseline; gap:14px; padding-bottom:12px; margin-bottom:14px; border-bottom:3px solid var(--strip); }
+h1 { margin:0; font-size:26px; font-weight:900; letter-spacing:.03em; } h1 span { font-weight:400; color:var(--accent); }
+.sub, .ver { color:var(--quiet); font-size:12px; margin:0; } .ver { margin-left:auto; }
+.layout { display:grid; grid-template-columns:300px minmax(0,1fr); gap:14px; align-items:start; }
+@media (max-width:900px) { .layout { grid-template-columns:1fr; } }
+.panel { background:var(--panel); border:2px solid var(--edge); border-radius:8px; padding:0 14px 12px; margin-bottom:14px; overflow:hidden; }
+.cap { margin:0 -14px 12px; padding:8px 14px; background:var(--strip); color:var(--stripink); font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; border-bottom:2px solid #000; }
+.row { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin:10px 0; }
+label { color:var(--ink); font-size:13px; } label.check { display:flex; align-items:center; gap:6px; margin-top:8px; }
+input, select, button { font:inherit; font-weight:600; color:var(--ink); background:var(--field); border:1.5px solid #5a5548; border-radius:5px; padding:5px 9px; }
+input[type=number] { width:70px; } input[type=checkbox] { accent-color:#1d1c19; padding:0; }
+button { cursor:pointer; background:linear-gradient(#f1ecda,#dcd5bd); } button:hover:not(:disabled) { border-color:#000; } button:active:not(:disabled) { transform:translateY(1px); } button:disabled { opacity:.45; cursor:not-allowed; }
+/* no keyboard focus ring anywhere (as in S700rx); the selected patch keeps its red border */
+button:focus, button:focus-visible, select:focus, select:focus-visible, input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, .knob:focus-visible, .pat:focus-visible, summary:focus, summary:focus-visible, details:focus-visible, [tabindex]:focus-visible { outline:none; }
+.keys { display:flex; flex-wrap:wrap; gap:8px; } .note, .hint { color:var(--quiet); font-size:12px; margin:10px 0 0; } .row .hint { margin:0; }
+.log { font:12px/1.5 ui-monospace, Menlo, Consolas, monospace; color:var(--quiet); max-height:240px; overflow:auto; white-space:pre-wrap; }
+.ports { display:grid; grid-template-columns:64px minmax(0,1fr); gap:8px 10px; align-items:center; margin:12px 0; } .ports select { width:100%; min-width:0; }
+.rf2 { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-top:8px; } .rf2 .check { margin:0; } .rf2 input { width:58px; padding:3px 6px; } .u { color:var(--quiet); font-size:12px; }
+.dicebtn { padding:0 7px; display:inline-flex; align-items:center; color:var(--ink); } .dicebtn svg { display:block; } @keyframes dieroll{to{transform:rotate(90deg)}} svg.dice.roll{animation:dieroll .3s ease-out} @media (prefers-reduced-motion:reduce){svg.dice.roll{animation:none}}  .dicebtn svg g { fill:var(--btn); }
+
+/* the 100 patches */
+.pats { display:grid; grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); gap:6px; }
+.pat { display:flex; gap:6px; align-items:baseline; background:var(--field); border:2px solid #7a7466; border-radius:5px; padding:4px 7px; cursor:pointer; min-width:0; font-size:12px; user-select:none; }
+.pat .n { font-weight:800; color:var(--accent); min-width:20px; } .pat .nm { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-family:ui-monospace, Menlo, Consolas, monospace; }
+.pat.sel { border-color:var(--accent); border-width:3px; padding:3px 6px; background:#fff; } .pat.over { outline:2px solid var(--accent); } .pat.edited .n::after { content:'•'; margin-left:2px; }
+.pat.ghost { opacity:.45; }
+
+/* the editor */
+.editor { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; align-items:start; }
+.grp { background:var(--field); border:2px solid var(--edge); border-radius:6px; padding:0 10px 10px; } .grp.wide { grid-column:1 / -1; }
+.grp h4 { margin:0 -10px 8px; padding:5px 10px; background:var(--strip); color:var(--stripink); font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; }
+.krow { display:flex; flex-wrap:wrap; gap:6px; align-items:flex-start; } .sels { display:flex; flex-wrap:wrap; gap:6px 12px; margin-bottom:6px; } .sels label { display:inline-flex; gap:6px; align-items:center; font-size:12px; }
+.sels select { padding:3px 6px; }
+.knob { width:70px; text-align:center; user-select:none; touch-action:none; cursor:ns-resize; }
+.knob .t { color:var(--quiet); font-weight:600; letter-spacing:.04em; text-transform:uppercase; font-size:10.5px; white-space:nowrap; }
+.knob svg { display:block; margin:0 auto; overflow:visible; width:60px; height:56px; }
+.knob .v { color:var(--ink); font:600 11px ui-monospace, Menlo, monospace; height:14px; }
+.env { display:block; width:100%; height:96px; background:var(--lcd); border-radius:4px; margin-top:6px; }
+.note-in { display:inline-flex; align-items:center; gap:8px; } .note-in input { width:70px; }
+
+/* ---- the S700rx look (its builds 24 to 67): chevron menus, one control size, grey panels with red titles, softer edges, bigger knobs, footer ---- */
+/* build 24: chevron dropdowns like the other apps; Undo on the right of the name row */
+select { appearance:none; -webkit-appearance:none; padding-right:30px; text-overflow:ellipsis; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235a564a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 11px center; background-size:12px 8px; }
+select:disabled { opacity:.5; }
+.row .push { margin-left:auto; }
+
+/* build 26: one control size and one gap everywhere (OPT) */
+:root { --ctl-h:32px; --gap:8px; --ctl-pad:14px; --num-w:84px; }
+button, select, input:not([type=checkbox]):not([type=radio]) { box-sizing:border-box; height:var(--ctl-h); min-height:var(--ctl-h); font-size:13px; line-height:1.2; }
+button, .row.tools button, .psel button { padding:0 var(--ctl-pad); display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+select { padding:0 30px 0 10px; } input:not([type=checkbox]):not([type=radio]) { padding:0 10px; }
+input[type=number], .maker input[type=number], .row.tools input[type=number] { width:var(--num-w); }
+.row, .keys, .maker, .row.tools, .picks { gap:var(--gap); } .row, .keys { margin:10px 0; } .maker { padding:10px; margin-bottom:10px; }
+.row.tools b, .row.tools .u { margin:0; }
+.psel { gap:var(--gap) 6px; } .psel button { padding:0; height:var(--ctl-h); }
+label.check { gap:6px; min-height:var(--ctl-h); }
+.chip { padding:6px 10px; } .chip input[type=number], .chip .ck input[type=number] { height:var(--ctl-h); width:100%; font-size:13px; padding:0 8px; }
+.chip .x { height:var(--ctl-h); width:var(--ctl-h); padding:0; }
+#sname { width:200px; }
+.row.tools select { width:112px; padding-right:28px; } .row.tools select#fadeIn, .row.tools select#fadeOut { width:88px; padding-left:9px; padding-right:26px; } .row.tools { gap:var(--gap); } .row.tools button { padding:0 10px; }
+
+/* build 30: tagline beside the name, shorter header */
+.brand { flex-direction:row; align-items:baseline; gap:14px; }
+header .sub { margin:0; }
+header { padding-bottom:8px; margin-bottom:10px; }
+
+/* build 33: edges 1px thinner on panels, buttons and fields */
+.panel { border-width:1px; }
+.cap { border-bottom-width:1px; }
+input, select, button { border-width:1px; }
+.slot, .tray, .prow, .maker, .display { border-width:1px; }
+.slot.sel { border-width:2px; padding:5px 7px; }
+.slot:not(.sel) { padding:6px 8px; }
+.tcard, .chip { border-width:1px; border-left-width:6px; }
+
+/* build 34: footer, as in the other apps */
+footer.credit { margin: 8px 0 24px; padding: 0 20px; color: var(--quiet); font-size: 11px; letter-spacing: .04em; }
+footer.credit p { margin: 0 0 6px; line-height: 1.5; }
+footer.credit .footrow { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+footer.credit .line { display: flex; align-items: center; justify-content: flex-end; gap: 7px; margin-left: auto; line-height: 1; flex: none; text-align: right; }
+footer.credit .ver { opacity: .6; margin-left: 10px; font-size: 11px; }
+footer.credit svg { width: 18px; height: 18px; flex: none; transform: translateY(-1px); }
+footer.credit a { color: var(--accent); }
+
+/* build 36: the suite's footer, as in the other apps (Helvetica Neue 9px, warm grey, Ko-fi and home links, sun links home) */
+footer.credit, footer.credit p, footer.credit .disc, footer.credit .line, footer.credit a { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:9px; font-weight:400; }
+footer.credit { color:#6f6a5d; letter-spacing:normal; }
+footer.credit .frow { display:flex; align-items:center; justify-content:space-between; gap:24px; }
+footer.credit .disc { margin:0; flex:1; min-width:0; line-height:1.5; text-align:left; letter-spacing:normal; }
+footer.credit .frow .line { flex:none; flex-wrap:wrap; margin:0; letter-spacing:.06em; gap:7px; }
+footer.credit .sep { opacity:.5; }
+footer.credit .kofi { color:#a8582a; text-decoration:none; } footer.credit .kofi:hover { color:#c2641e; text-decoration:underline; }
+a.homelogo { display:inline-flex; line-height:0; } a.homelogo:hover { opacity:.8; }
+footer.credit .ver { font-size:9px; }
+footer.credit { margin-bottom:0; padding-bottom:22px; }
+
+
+/* build 41: grey panels, no dark title bars, finer panel names (as S612), softer contrast, S612-style knobs */
+header { border-bottom:1px solid var(--edge); }
+.panel { background:var(--panel); border:1px solid var(--edge); padding:12px 14px 12px; }
+.cap { margin:0 0 10px; padding:0 0 5px; background:none; border:0; border-bottom:1px solid var(--edge); color:var(--accent); font-size:12.5px; font-weight:400; letter-spacing:.08em; text-transform:uppercase; }
+.cap .sync.cap { margin:0 0 0 12px; padding:1px 6px; border:0; border-radius:3px; font-size:9.5px; font-weight:800; letter-spacing:.06em; line-height:1.5; vertical-align:middle; } .cap .sync.on { background:#2f6b3f; color:#f4f3ee; } .cap .sync.off { background:transparent; color:var(--quiet); border:1px solid #8d8b82; }
+.tray { background:var(--field); border:1px solid var(--edge); padding:8px 10px 10px; }
+.tray h4, .ph { margin:0 0 8px; padding:0 0 5px; background:none; color:var(--accent); font-size:12.5px; font-weight:400; letter-spacing:.08em; text-transform:uppercase; border-bottom:1px solid var(--edge); }
+.display { background:var(--lcd); border:1px solid #3a3932; } #wave { background:#14130f; }
+input, select, button { border-color:#9a988f; }
+input, select { background-color:var(--field); }
+button { background:linear-gradient(#e2e1dc,#cfcec8); } button:hover:not(:disabled) { border-color:#6b695f; }
+input[type=checkbox] { accent-color:#6b695f; }
+label { color:var(--ink); font-weight:500; }
+.slot { background:var(--field); border:1px solid var(--edge); } .slot.sel { border:2px solid var(--accent); }
+.psel button.sel { background:#6b695f; color:#f4f3ee; border-color:#6b695f; }
+.zone:hover, .zone.drag { background-color:#55534b; }
+.wk { background:#e8e6df; border-color:#9a978d; } .bk { background:#2b2c2e; border-color:#1c1c1e; }
+.knobs { border-top:1px solid var(--edge); }
+.ph b { font-weight:400; } .ph span { color:var(--quiet); font-size:11.5px; letter-spacing:.04em; text-transform:none; }
+.row .ph { margin:0 0 8px; }
+
+html, body { background:#a4a39d; } .cap { font-weight:600; } button { background:linear-gradient(#f1ecda,#dcd5bd); } footer.credit { color:#4d4a42; }
+input, select, button { font-weight:500; }
+.panel { border:1px solid #6e6d65; box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 2px 5px rgba(0,0,0,.22); }
+:root { --page:#9b988d; --bg:#9b988d; } html, body { background:#9b988d; } header .sub { color:#3f3c35; } header { border-bottom-color:#7a7769; }
+.knob { width:92px; } .knob svg { width:82px; height:76px; } .knob .t { font-size:11px; } .knob .v { font-size:12px; height:16px; }
+/* VX90rx */
+.grp { background:var(--field); border:1px solid var(--edge); padding:8px 12px 10px; }
+.grp h4 { margin:0 0 8px; padding:0 0 5px; background:none; color:var(--accent); font-size:12.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; border-bottom:1px solid var(--edge); }
+.editor { grid-template-columns:repeat(auto-fit,minmax(400px,1fr)); }
+.pat { border:1px solid var(--edge); } .pat.sel { border:2px solid var(--accent); padding:3px 6px; }
+.rf2 input { height:28px; min-height:28px; width:58px; padding:0 6px; } .sels select { height:28px; min-height:28px; padding:0 28px 0 8px; } .note-in input { height:28px; min-height:28px; }
+.sels label { gap:6px; } .sels { gap:8px 14px; margin-bottom:8px; }
+.rf2 { gap:6px; } .rf2 input { width:52px; padding:0 4px; } .rf2 label { font-size:13px; }
+
+/* heading as in the other apps (S700rx builds 18 and 30) */
+.brand { display:flex; flex-direction:row; align-items:baseline; gap:14px; }
+h1 { font-size:24px; font-weight:800; letter-spacing:.02em; line-height:1.1; margin:0; } h1 span { font-weight:800; letter-spacing:.02em; margin-left:0; color:var(--accent); }
+header { align-items:center; padding-bottom:8px; margin-bottom:10px; } header .sub { display:block; margin:0; padding:0; border:0; font-size:12px; color:#3f3c35; }
+
+/* generate and mutate, locks */
+.gen { background:var(--field); border:1px solid var(--edge); border-radius:6px; padding:2px 12px 8px; margin-bottom:12px; }
+.gen .row { margin:8px 0; } .gen .gbtn { padding:0 12px; gap:8px; font-weight:600; } .gen .gbtn svg g { fill:var(--btn); } .gsep { width:1px; height:24px; background:var(--edge); margin:0 4px; }
+.gen input[type=range] { width:120px; padding:0; height:auto; min-height:0; accent-color:#7d7d80; } .gen output { min-width:34px; font:600 12px ui-monospace, Menlo, monospace; }
+.gen summary { cursor:pointer; color:var(--quiet); font-size:12.5px; margin:2px 0 6px; } .gen .hint { margin:6px 0 0; }
+.secrows { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:4px 20px; margin:6px 0; } .secrow { display:grid; grid-template-columns:160px 24px 1fr 40px; gap:8px; align-items:center; }
+.secrow .sn { cursor:pointer; font-size:13px; } .secrow.follow .sn { color:var(--quiet); } .secrow.dim { opacity:.55; }
+.grp h4 { display:flex; align-items:center; justify-content:space-between; } .grp.dim { opacity:.6; }
+.lockbtn { padding:0; width:24px; height:24px; min-height:24px; display:inline-flex; align-items:center; justify-content:center; background:transparent; border:1px solid transparent; color:var(--quiet); }
+.lockbtn svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; } .lockbtn svg rect { fill:var(--field); } .lockbtn:hover { color:var(--ink); }
+.lockbtn .shk { display:none; } .lockbtn.part .shk, .lockbtn.all .shk { display:inline; } .lockbtn.part .shk-open, .lockbtn.all .shk-open { display:none; }
+.lockbtn.part, .lockbtn.all { color:var(--accent); } .lockbtn.all svg rect { fill:currentColor; }
+.lockable { cursor:pointer; } .locked { color:var(--accent) !important; } .sels label .nm.locked { font-weight:700; }
+[hidden] { display:none !important; }
+#chunk, #gap { width:68px; min-width:68px; flex:none; padding:0 4px 0 9px; box-sizing:border-box; font-variant-numeric:tabular-nums; }
+
+input[type=range] { accent-color:#7d7d80; } /* grey sliders, as in S700rx */
+/* Mutate by section: rows must fit their column */
+.secrows { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+.secrow { grid-template-columns:minmax(0,118px) 24px minmax(60px,1fr) 38px; min-width:0; }
+.secrow input[type=range] { width:100%; min-width:0; } .secrow .sn { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .secrow output { text-align:right; min-width:0; }
+
+/* a little air between a section's menus and its first row of knobs */
+.grp .sels { margin-bottom:16px; }
+
+.cap.capicon { display:flex; align-items:center; gap:8px; } .cap .reel { flex:none; }
+.tapelevel { flex-wrap:nowrap; } .tapelevel input[type=range] { flex:1 1 auto; width:auto; min-width:90px; } .tapelevel output { min-width:3.2em; text-align:right; color:var(--quiet); font-size:12px; }
+
+/* disclosure triangle drawn in CSS (not a font character), same as S700rx */
+.gen summary { list-style:none; display:flex; align-items:center; gap:9px; }
+.gen summary::-webkit-details-marker { display:none; }
+.gen summary::before { content:''; flex:none; margin-left:1px; width:0; height:0; border-left:8px solid currentColor; border-top:5px solid transparent; border-bottom:5px solid transparent; transition:transform .12s; }
+.gen details[open] > summary::before { transform:rotate(90deg); }
+
+/* text sizes as S700rx: controls and labels 13px */
+label, .sels label, .gen label { font-size:13px; }
+
+/* the working patch, the scratchpad */
+.cap .edited { display:inline-block; margin-left:10px; padding:0 8px; border-radius:3px; background:var(--accent); color:#fff; font-size:inherit; font-weight:800; letter-spacing:.06em; line-height:inherit; vertical-align:baseline; }
+.spcap { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--quiet); }
+.chips { display:inline-flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.chip { display:inline-flex; border:1.5px solid #5a5548; border-radius:14px; overflow:hidden; background:var(--field); }
+.chip button { background:none; border:0; border-radius:0; height:auto; min-height:0; padding:3px 10px; font-size:12px; }
+.chip button:hover:not(:disabled) { background:#fff; border:0; }
+.chip .chipx { color:var(--accent); padding:3px 8px; border-left:1px solid #b9b5a6; }
+
+/* collapsible Patches panel */
+details.fold > summary.cap { list-style:none; display:flex; align-items:center; gap:9px; cursor:pointer; user-select:none; margin-bottom:10px; }
+details.fold > summary.cap::-webkit-details-marker { display:none; }
+details.fold > summary.cap::before { content:''; flex:none; width:0; height:0; border-left:8px solid currentColor; border-top:5px solid transparent; border-bottom:5px solid transparent; transition:transform .12s; }
+details.fold[open] > summary.cap::before { transform:rotate(90deg); }
+details.fold:not([open]) > summary.cap { margin-bottom:0; border-bottom-color:transparent; }
+
+.libcount { margin-left:auto; font-weight:400; letter-spacing:0; text-transform:none; color:var(--quiet); }
+#libList { max-height:260px; overflow:auto; margin-bottom:8px; } #libList:empty::after { content:'Nothing here yet. Add the working patch, or import a library file.'; color:var(--quiet); font-size:12px; grid-column:1/-1; }
+#libSearch { width:170px; } #libTags { flex:1; min-width:140px; }
+.pat.lib .tg { color:var(--quiet); font-size:10px; margin-left:auto; white-space:nowrap; }
+#libBox.dropok > summary + * , #libBox.dropok { outline:2px solid var(--accent); }
+
+/* install offer (as the other OPT apps) */
+#installBtn { display: none; font-size: 12px; padding: 0 11px; margin-left: auto; align-self: center; } #installBtn.show { display: inline-block; }
+.installbar { display: none; align-items: center; gap: 12px; margin: 10px 20px 0; background: #e8e3d3; border: 1px solid #b7ae93; border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+.installbar.show { display: flex; } .installbar .msg { flex: 1; } .installbar .msg b { color: var(--accent); }
+.osnote { margin: 10px 20px 12px; color: var(--accent); font-weight: 700; line-height: 1.4; } .osnote span { font-weight: 400; }
+
+</style>
+</head>
+<body>
+<div class="installbar" id="installBar"><div class="msg"><b>VX90rx works as an app on your computer.</b> <span id="installHint">Its own window and Dock icon, and it opens without a connection.</span></div><button class="primary" id="installBarBtn" type="button">Install app</button><button id="installBarNo" type="button">Not now</button></div>
+<main>
+  <header><div class="brand"><h1>VX90<span>rx</span></h1><p class="sub">Akai VX90 / AX73 patch editor and librarian</p></div><button id="installBtn" type="button" title="Install VX90rx as an app: its own window and Dock icon, and it works offline">Install app</button></header>
+  <p class="osnote" id="osNote">Full functionality needs the VX90rx OS firmware. <span>Without it you can still edit, organise and save banks and use tape audio; live control, reading and storing patches on the unit, Mono, the LFO trigger and the arpeggiator need VX90rx OS.</span></p>
+  <div class="layout">
+    <aside class="side">
+      <section class="panel"><div class="cap">Bank</div>
+        <div class="keys">
+          <button id="openBank" title="Open a bank of 100 patches saved as a .syx file (the factory bank, or a dump from the synth). You can also drop a file anywhere on the page.">Open bank…</button>
+          <button id="saveBank" title="Save all 100 patches as a .syx file (5205 bytes) that the synth, MIDI-OX or SysEx Librarian can load">Save bank (.syx)</button>
+          <button id="initBank" title="Replace every patch with an empty INIT patch">New bank</button>
+          <button id="readBank" disabled title="VX90rx OS firmware only. Reads all 100 patches from the unit one at a time (about 5 seconds). Works with Memory Protect on; leave the unit in normal play or edit mode, not TAPE.">Read bank from unit</button>
+          <button id="restoreBank" disabled title="VX90rx OS firmware only. Writes all 100 patches from the app into the unit, one at a time, reading each back to check it. Replaces everything in the unit's bank. Memory Protect must be OFF. Open a saved .syx or use Restore factory bank first.">Restore bank to unit</button>
+        </div>
+        <input id="fileBank" type="file" accept=".syx,.bin" hidden>
+        <p class="note" id="bankNote">Nothing loaded yet. Open a .syx bank, or start editing the empty bank.</p>
+      </section>
+      <section class="panel"><div class="cap">Synth</div>
+        <div class="ports">
+          <label for="out">Out</label><select id="out"></select>
+          <label for="inp">In</label><select id="inp"></select>
+          <label for="ch">Channel</label><select id="ch"></select>
+        </div>
+        <div class="keys">
+          <button id="connect" title="Ask the browser for MIDI access, with System Exclusive allowed">Connect</button>
+          <button id="demo" title="Try the app against a simulated VX90">Demo unit</button>
+        </div>
+        <div class="keys" style="margin-top:8px">
+          <button id="tune" disabled title="Send a MIDI tune request (the same as the synth's AUTO TUNE button sends)">Tune request</button>
+          <button id="panic" disabled title="All notes off">Notes off</button>
+        </div>
+        <p class="note" id="tuneNote" hidden>Just switched the unit on? Let it warm up for 10 to 15 minutes, then press Tune request. A unit that has been off can play low notes out of tune until it is tuned.</p>
+        <p class="note" id="midiNote">Controllers, Mono, patch reading, storing and restoring need the VX90rx OS firmware.</p>
+      </section>
+      <section class="panel" id="arpPanel"><details id="arpBox" class="fold"><summary class="cap">Arpeggiator</summary>
+        <div class="ports" id="arpGrid"></div>
+        <p class="note" id="arpNote">VX90rx OS 1.1 firmware only. These are global settings (controllers 76 to 83). The unit starts with the arpeggiator off, so the app sends only what you change. The same settings are on the unit's own pages E90 to E96 (digit keys 9, 0 to 9, 6). Tempo is approximate until it has been measured on a unit.</p>
+      </details></section>
+      <section class="panel"><div class="cap capicon"><span>Tape conversion</span><svg class="reel" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="6.2" r="2.2" fill="currentColor"/><circle cx="17" cy="14.9" r="2.2" fill="currentColor"/><circle cx="7" cy="14.9" r="2.2" fill="currentColor"/></svg></div>
+        <div class="keys">
+          <button id="tapeToBank" title="Pick a recording of a tape save (WAV, MP3 and so on, or a tape dump file such as the ones sold with patch sets). The patches are read out of it and added to the library, tagged with the file name. Patches that look damaged are also tagged check.">Tape audio → library…</button>
+          <button id="bankToTape" title="Save the bank in the app as tape audio (a WAV file).">App bank → tape audio</button>
+        </div>
+        <input id="fileTape" type="file" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" hidden>
+        <p class="note" id="tapeNote">Converts files only. Pick a tape recording to add its patches to the library, or save the app's bank as tape audio. Drop a tape recording on the page to open it as the bank.</p>
+      </section>
+      <section class="panel"><div class="cap">Activity</div><div id="log" class="log"></div></section>
+    <div id="lfoHold" hidden><label class="check" title="VX90rx OS firmware only. A global switch (controller 75), off whenever the unit is switched on. When on, every new note in Unison and Mono restarts the LFO. Poly and Dual ignore it. Sent when you tick it and with Send patch."><input id="lfoTrig" type="checkbox"> LFO trigger (Unison and Mono)</label></div>
+    </aside>
+    <div class="main">
+      <section class="panel"><details id="patsBox" class="fold" open><summary class="cap">Patches</summary>
+        <div id="pats" class="pats"></div>
+        <div class="row">
+          <button id="pCopy" title="Copy the selected patch">Copy</button>
+          <button id="pPaste" disabled title="Paste over the selected patch">Paste</button>
+          <button id="pFactory" title="Put the factory patch back in this slot (Undo brings your version back). The factory patches are a best reconstruction: a few may differ slightly from the original.">Restore factory patch</button>
+          <button id="pFactoryAll" title="Put all 100 factory patches back (Undo brings your bank back)">Restore factory bank</button>
+          <button id="pUndo" disabled title="Undo the last change to the bank (Ctrl+Z)">Undo</button>
+          <span class="hint">Drag a patch onto another to swap them.</span>
+        </div>
+      </details>
+      </section>
+      <section class="panel"><details id="libBox" class="fold"><summary class="cap">Library <span id="libCount" class="libcount"></span></summary>
+        <div class="row">
+          <input id="libSearch" type="search" placeholder="Search name or tag" size="18" aria-label="Search the library">
+          <select id="libTag" aria-label="Filter by tag"></select>
+          <select id="libSort" aria-label="Sort"><option value="name">Sort: name</option><option value="new">Sort: newest</option></select>
+        </div>
+        <div id="libList" class="pats"></div>
+        <div class="row" id="libSel" hidden>
+          <b id="libSelName"></b><input id="libTags" type="text" size="26" placeholder="Tags, separated by commas" aria-label="Tags"><button id="libDel" title="Remove this patch from the library">Delete</button>
+        </div>
+        <div class="row">
+          <button id="libAdd" title="Add the working patch to the library">Add working patch</button>
+          <button id="libAddBank" title="Add every patch in the bank to the library (patches already there and empty INIT patches are skipped)">Add bank patches</button>
+          <button id="libExport" title="Save the library as a file">Export…</button><button id="libImport" title="Add the patches from a library file">Import…</button>
+        </div>
+        <p class="hint">Click a patch to load it into the editor. Drag it onto a slot to put it there (stored on the unit at once). Drag a slot here to add it to the library.</p>
+        <input id="fileLib" type="file" accept=".json,application/json" hidden>
+      </details>
+      </section>
+      <section class="panel"><div class="cap" id="patCap">Patch</div>
+        <div class="row">
+          <label for="pname">Name</label><input id="pname" type="text" maxlength="12" size="14" placeholder="Patch name" title="Up to 12 characters, capitals, digits and punctuation">
+          <button id="pInit" title="Reset the working patch to an INIT patch">Init</button>
+          <button id="saveAs" title="Put the working patch into a slot. With a synth connected it is written to the unit and read back to check; otherwise only the app's bank changes.">Save as patch…</button>
+          <span class="hint" id="pinfo"></span>
+        </div>
+        <div class="row" id="storeBar" hidden>
+          <label for="storeSlot">Slot</label><select id="storeSlot"></select>
+          <button id="storeGo">Save</button><button id="storeCancel">Cancel</button>
+          <span class="hint" id="storeWarn"></span>
+        </div>
+        <div class="row" id="spRow">
+          <b class="spcap">Scratchpad</b><button id="spSave" title="Keep the working patch here for now, without putting it in a slot (a patch with the same name is replaced)">Save</button>
+          <span id="spList" class="chips"></span>
+          <button id="spExport" title="Save the scratchpad as a file">Export…</button><button id="spImport" title="Add the sounds from a scratchpad file">Import…</button>
+        </div>
+        <input id="fileScratch" type="file" accept=".json,application/json" hidden>
+        <div class="gen">
+          <div class="row">
+            <button id="gGen" class="dicebtn gbtn" title="Make a new random sound in this patch, with a new random name. Locked parameters and sections stay as they are."><svg class="dice" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="currentColor"/><g fill="#161412"><circle cx="7.4" cy="7.4" r="2.2"/><circle cx="16.6" cy="7.4" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="7.4" cy="16.6" r="2.2"/><circle cx="16.6" cy="16.6" r="2.2"/></g></svg><span>Generate</span></button>
+            <label for="gStyle">Sound</label><select id="gStyle" title="Shapes the envelopes and filter so the new sound fits a style. Any sound is fully random."></select>
+            <button id="gName" title="Give the patch a new random name, nothing else changes">New name</button>
+            <span class="gsep"></span>
+            <button id="gMut" title="Nudge the sound by the amount on the right. Locked parameters and sections stay as they are.">Mutate</button>
+            <label for="gAmt">Amount</label><input id="gAmt" type="range" min="0" max="100" value="30"><output id="gAmtV">30%</output>
+            <button id="gBack" disabled title="Undo the last Generate or Mutate step">Back</button><button id="gFwd" disabled title="Redo">Forward</button>
+            <label class="check" title="Locked knobs and menus cannot be moved by hand, so it is obvious what is fixed"><input id="gFreeze" type="checkbox"> Freeze locked</label>
+            <button id="gUnlock" hidden>Unlock all</button>
+          </div>
+          <details id="gSec"><summary>Mutate by section</summary><div id="gSecRows" class="secrows"></div></details>
+          <p class="hint">Click a knob or menu name to lock it, or the padlock on a section. Shift-click a name or padlock to lock everything else. Generate and Mutate leave the setup values (assign, portamento, detune, wheels, split, noise, sampler and the A/B balance) alone.</p>
+        </div>
+        <div id="editor" class="editor"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="credit"><div class="frow"><p class="disc">Works in Chrome and Edge, which support Web MIDI, so they can connect to a synth.</p><p class="line"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span><a class="kofi" href="https://github.com/opt-fx/vx90rx#offline-use-a-computer-that-never-connects-to-the-internet" target="_blank" rel="noopener" title="The app is one file: download it from GitHub and open it offline">Offline copy</a><span class="sep">·</span><span>Made by OPT</span><span class="ver" title="Build 46">v0.1</span><a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun"><defs><mask id="sunmaskf"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs><circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmaskf)"/></svg></a></p></div></footer>
+<script type="module">
+var __defProp = Object.defineProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+
+// src/model.js
+var model_exports = {};
+__export(model_exports, {
+  BANK_LEN: () => BANK_LEN,
+  GROUPS: () => GROUPS,
+  HEADER: () => HEADER,
+  NAMELEN: () => NAMELEN,
+  NPAT: () => NPAT,
+  NVAL: () => NVAL,
+  PARAMS: () => PARAMS,
+  PSIZE: () => PSIZE,
+  buildBank: () => buildBank,
+  byCC: () => byCC,
+  byKey: () => byKey,
+  ccFor: () => ccFor,
+  clampVal: () => clampVal,
+  cleanName: () => cleanName,
+  clonePatch: () => clonePatch,
+  fromCC: () => fromCC,
+  inRange: () => inRange,
+  makeBank: () => makeBank,
+  makePatch: () => makePatch,
+  maxOf: () => maxOf,
+  nameOf: () => nameOf,
+  noteName: () => noteName,
+  parseBank: () => parseBank,
+  setName: () => setName,
+  show: () => show
+});
+var NPAT = 100;
+var NVAL = 40;
+var NAMELEN = 12;
+var PSIZE = NVAL + NAMELEN;
+var BANK_LEN = 4 + NPAT * PSIZE + 1;
+var OCT = ["16'", "8'", "4'", "2'"];
+var WAVE = ["Saw", "Triangle", "Pulse", "Saw + Tri"];
+var OFFON = ["Off", "On"];
+var EGSEL = ["O (with VCO)", "A (with VCA)"];
+var LFODEST = ["Off", "VCO", "VCF", "VCA"];
+var LFOWAVE = ["Down saw", "Up saw", "Triangle", "Square", "Random"];
+var CHORUS = ["Off", "Mode 1", "Mode 2"];
+var ASSIGN = ["Poly", "Dual", "Unison", "Mono"];
+var SPLIT = ["Off", "Upper", "Lower"];
+var GROUPS = [
+  ["osc", "Oscillator"],
+  ["filter", "Filter"],
+  ["ega", "Envelope A"],
+  ["ego", "Envelope O"],
+  ["vca", "Amplifier and chorus"],
+  ["lfo", "LFO"],
+  ["play", "Performance"],
+  ["split", "MIDI split"]
+];
+var P = (i, code, key, name, group, kind, cc2, more = {}) => ({ i, code, key, name, group, kind, cc: cc2, ...more });
+var PARAMS = [
+  P(0, "E00", "oct", "Octave", "osc", "choice", 14, { choices: OCT, def: 1 }),
+  P(1, "E01", "wave", "Waveform", "osc", "choice", 15, { choices: WAVE, def: 0 }),
+  P(2, "E02", "pw", "Pulse width", "osc", "range", 16, { def: 50 }),
+  P(3, "E03", "pwm", "PWM", "osc", "range", 17, { def: 0, hint: "PWM depth (E03 PWMS)" }),
+  P(4, "E04", "vcoeg", "VCO EG", "osc", "range", 18, { def: 0, hint: "How much envelope O moves the oscillator pitch" }),
+  P(5, "E05", "noise", "Noise", "osc", "choice", 19, { choices: OFFON, def: 0 }),
+  P(6, "E06", "sampler", "Sampler", "osc", "choice", 20, { choices: OFFON, def: 0, hint: "Use an Akai sampler (S612 and so on) on the SAMPLER IN jack as a sound source" }),
+  P(7, "E07", "bal", "A/B balance", "osc", "range", 21, { def: 100, hint: "Balance between the oscillator and noise or sampler: 0 is all noise (checked on a unit with noise on), 100 is the oscillator alone, which is why most factory patches hold 100" }),
+  P(8, "E10", "cut", "Cutoff", "filter", "range", 74, { def: 100 }),
+  P(9, "E11", "res", "Resonance", "filter", "range", 71, { def: 0 }),
+  P(10, "E12", "owfm", "OWFM", "filter", "range", 22, { def: 0, hint: "Oscillator waveform modulation of the filter" }),
+  P(11, "E13", "vcfeg", "EG depth", "filter", "bipolar", 23, { def: 50, hint: "How much the envelope moves the cutoff; centre is none" }),
+  P(12, "E14", "keyf", "Key follow", "filter", "range", 24, { def: 0 }),
+  P(13, "E15", "vcfvel", "Velocity", "filter", "bipolar", 25, { def: 50, hint: "How much key velocity changes the envelope depth; centre is none" }),
+  P(14, "E16", "hpf", "HPF", "filter", "range", 26, { def: 0 }),
+  P(15, "E20", "egsel", "Filter envelope", "filter", "choice", 27, { choices: EGSEL, def: 0, hint: "The VX90 has two envelopes and no separate filter envelope: the filter follows envelope O (with the VCO) or envelope A (with the VCA). Checked on a unit (13 Dec): stored value 0 and controller values 0-63 mean O, 1 and 64-127 mean A, the opposite of the Tauntek notes" }),
+  P(16, "E21", "a_a", "Attack", "ega", "range", 73, { def: 0 }),
+  P(17, "E22", "a_d", "Decay", "ega", "range", 28, { def: 50 }),
+  P(18, "E23", "a_s", "Sustain", "ega", "range", 29, { def: 100 }),
+  P(19, "E24", "a_r", "Release", "ega", "range", 72, { def: 20 }),
+  P(20, "E25", "o_a", "Attack", "ego", "range", 30, { def: 0 }),
+  P(21, "E26", "o_d", "Decay", "ego", "range", 31, { def: 50 }),
+  P(22, "E27", "o_s", "Sustain", "ego", "range", 32, { def: 100 }),
+  P(23, "E28", "o_r", "Release", "ego", "range", 33, { def: 20 }),
+  P(24, "E30", "level", "Level", "vca", "range", 34, { def: 100 }),
+  P(25, "E31", "vcavel", "Velocity", "vca", "bipolar", 35, { def: 50 }),
+  P(26, "E40", "lfodest", "Destination", "lfo", "choice", 36, { choices: LFODEST, def: 0 }),
+  P(27, "E41", "lfowave", "Waveform", "lfo", "choice", 37, { choices: LFOWAVE, def: 2 }),
+  P(28, "E42", "lfofreq", "Frequency", "lfo", "range", 38, { def: 30 }),
+  P(29, "E43", "lfodepth", "Depth", "lfo", "range", 39, { def: 0 }),
+  P(30, "E44", "lfodelay", "Delay", "lfo", "range", 40, { def: 0 }),
+  P(31, "E45", "chorus", "Chorus", "vca", "choice", 41, { choices: CHORUS, def: 0 }),
+  P(32, "E50", "assign", "Assign", "play", "choice", 42, { choices: ASSIGN, def: 0, hint: "Poly 6 voices, Dual 3, Unison 1. Mono (one voice, legato, glide from Portamento, returns to a held key) needs the VX90rx OS firmware: the stock and Tauntek ROMs do not know it" }),
+  P(33, "E51", "port", "Portamento", "play", "range", 43, { def: 0, hint: "Only in Dual or Unison. Do not change it while notes are sounding: the synth can ignore a Note Off and the note sticks (Notes off clears it)." }),
+  P(34, "E52", "detune", "Detune", "play", "range", 44, { def: 0, hint: "Only in Dual or Unison" }),
+  P(35, "E60", "bendo", "Bend VCO", "play", "bend", 45, { def: 2, hint: "Pitch wheel range in semitones (12 = one octave)" }),
+  P(36, "E61", "bendf", "Bend VCF", "play", "range", 46, { def: 0, hint: "Pitch wheel to cutoff" }),
+  P(37, "E62", "wmod", "Mod wheel", "play", "range", 47, { def: 50, hint: "Mod wheel to LFO depth" }),
+  P(38, "E70", "split", "Split", "split", "choice", 48, { choices: SPLIT, def: 0, hint: "When Upper, the lower zone plays on the next channel + 6; when Lower, the upper zone does" }),
+  P(39, "E71", "splitpt", "Split point", "split", "note", null, { def: 0, hint: "MIDI note number of the split key. Taken from the manuals and the factory bank; not yet checked on a unit" })
+];
+var byKey = Object.fromEntries(PARAMS.map((p) => [p.key, p]));
+var maxOf = (p) => p.kind === "choice" ? p.choices.length - 1 : p.kind === "bend" ? 12 : p.kind === "note" ? 127 : 100;
+var clampVal = (p, v) => Math.max(0, Math.min(maxOf(p), Math.round(Number.isFinite(v) ? v : 0)));
+var inRange = (p, v) => v >= 0 && v <= maxOf(p);
+var BANDS = { 2: [0, 127], 3: [21, 64, 106], 4: [16, 48, 80, 112], 5: [12, 37, 62, 87, 114] };
+function ccFor(p, v) {
+  if (p.cc == null) return null;
+  if (p.kind === "choice") return BANDS[p.choices.length][clampVal(p, v)];
+  if (p.kind === "bend") return Math.round(clampVal(p, v) * 127 / 12);
+  return Math.round(clampVal(p, v) * 127 / 100);
+}
+function fromCC(p, cc2) {
+  cc2 = Math.max(0, Math.min(127, cc2 | 0));
+  if (p.kind === "choice") {
+    const n = p.choices.length, edge = n === 2 ? [64] : n === 3 ? [43, 86] : n === 4 ? [32, 64, 96] : [25, 50, 75, 100];
+    return edge.filter((e) => cc2 >= e).length;
+  }
+  if (p.kind === "bend") return Math.round(cc2 * 12 / 127);
+  return Math.round(cc2 * 100 / 127);
+}
+var byCC = new Map(PARAMS.filter((p) => p.cc != null).map((p) => [p.cc, p]));
+var NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+var noteName = (n) => n <= 0 ? "unset" : `${NOTES[n % 12]}${Math.floor(n / 12) - 1}`;
+function show(p, v) {
+  if (p.kind === "choice") return p.choices[clampVal(p, v)];
+  if (p.kind === "bipolar") {
+    const x = v - 50;
+    return x > 0 ? `+${x}` : `${x}`;
+  }
+  if (p.kind === "note") return noteName(v);
+  return String(v);
+}
+var cleanName = (bytes) => Array.from(bytes, (c) => c >= 32 && c < 127 ? String.fromCharCode(c) : " ").join("").replace(/\s+$/, "");
+function makePatch(name = "INIT") {
+  const v = new Uint8Array(NVAL);
+  for (const p of PARAMS) v[p.i] = p.def;
+  return setName({ v, nameBytes: new Uint8Array(NAMELEN).fill(32) }, name);
+}
+function setName(pt, name) {
+  const s = String(name).toUpperCase().replace(/[^ -~]/g, " ").slice(0, NAMELEN).padEnd(NAMELEN, " ");
+  pt.nameBytes = Uint8Array.from(s, (c) => c.charCodeAt(0));
+  return pt;
+}
+var nameOf = (pt) => cleanName(pt.nameBytes);
+var clonePatch = (pt) => ({ v: Uint8Array.from(pt.v), nameBytes: Uint8Array.from(pt.nameBytes) });
+var makeBank = () => Array.from({ length: NPAT }, () => makePatch("INIT"));
+var HEADER = [240, 71, 123, 115];
+function parseBank(bytes) {
+  const problems = [], d = Uint8Array.from(bytes);
+  if (d[0] !== 240 || d[1] !== 71 || d[3] !== 115) throw new Error("This is not an AX73/VX90 bank (it should begin F0 47 xx 73).");
+  const patches = [];
+  const whole = Math.floor((d.length - 4) / PSIZE);
+  if (d.length !== BANK_LEN) problems.push(`the file is ${d.length} bytes; a bank is ${BANK_LEN}`);
+  if (d[d.length - 1] !== 247) problems.push("the closing F7 is missing");
+  for (let n = 0; n < Math.min(NPAT, whole); n++) {
+    const o = 4 + n * PSIZE;
+    patches.push({ v: d.slice(o, o + NVAL), nameBytes: d.slice(o + NVAL, o + PSIZE) });
+  }
+  if (patches.length < NPAT) {
+    problems.push(`only ${patches.length} patches, filling the rest with INIT`);
+    while (patches.length < NPAT) patches.push(makePatch("INIT"));
+  }
+  let bad = 0;
+  for (const pt of patches) for (const p of PARAMS) if (!inRange(p, pt.v[p.i])) bad++;
+  if (bad) problems.push(`${bad} value${bad === 1 ? "" : "s"} outside the usual range (kept as they are until you change them)`);
+  return { patches, device: d[2], problems };
+}
+function buildBank(patches, device = 123) {
+  const out = new Uint8Array(BANK_LEN);
+  out.set(HEADER);
+  out[2] = device & 127;
+  patches.slice(0, NPAT).forEach((pt, n) => {
+    const o = 4 + n * PSIZE;
+    for (let i = 0; i < NVAL; i++) out[o + i] = pt.v[i] & 127;
+    out.set(pt.nameBytes.map((c) => c & 127), o + NVAL);
+  });
+  out[BANK_LEN - 1] = 247;
+  return out;
+}
+
+// src/protocol.js
+var cc = (ch, n, v) => [176 | ch & 15, n & 127, v & 127];
+var programChange = (ch, n) => [192 | ch & 15, n & 127];
+var allNotesOff = (ch) => cc(ch, 123, 0);
+var tuneRequest = () => [246];
+function patchControllers(ch, pt) {
+  return PARAMS.filter((p) => p.cc != null).map((p) => cc(ch, p.cc, ccFor(p, pt.v[p.i])));
+}
+var isBankStart = (m) => m[0] === 240 && m[1] === 71 && m[3] === 115;
+var DEVICE = 123;
+var storePatch = (slot, pt, dev = DEVICE) => [240, 71, dev & 127, 116, slot & 127, ...Array.from(pt.v, (x) => x & 127), ...Array.from(pt.nameBytes, (x) => x & 127), 247];
+var readRequest = (slot, dev = DEVICE) => [240, 71, dev & 127, 117, slot & 127, 247];
+var lfoTrigger = (ch, on) => cc(ch, 75, on ? 127 : 0);
+var ARP = {
+  on: { cc: 76, label: "Arp", choices: ["Off", "On"], send: [0, 127] },
+  mode: { cc: 77, label: "Mode", choices: ["Up", "Down", "Up-down", "Random"], send: [0, 32, 64, 96] },
+  oct: { cc: 79, label: "Octaves", choices: ["1", "2", "3", "4"], send: [0, 32, 64, 96] },
+  hold: { cc: 80, label: "Hold", choices: ["Off", "On"], send: [0, 127] },
+  clock: { cc: 81, label: "Clock", choices: ["Internal", "External"], send: [0, 127] },
+  rate: { cc: 82, label: "Rate", choices: ["1/16", "1/8", "1/4", "1/8 triplet", "1/16 triplet"], send: [0, 39, 65, 91, 117] },
+  gate: { cc: 83, label: "Gate", choices: ["Short", "Half", "Long", "Full"], send: [0, 32, 64, 96] },
+  tempo: { cc: 78, label: "Tempo (internal clock)", choices: Array.from({ length: 49 }, (_, i) => 40 + 4 * i + " BPM"), send: Array.from({ length: 49 }, (_, i) => Math.round(4 * i * 127 / 192)) }
+  // the firmware turns a value v into 40 + floor(v x 192 / 127) BPM; the unit's own page does exact 1 BPM steps
+};
+var arpSet = (ch, key, i) => cc(ch, ARP[key].cc, ARP[key].send[i]);
+var PATCH_MSG_LEN = 5 + 52 + 1;
+function parsePatchMessage(m) {
+  if (!m || m.length !== PATCH_MSG_LEN || m[0] !== 240 || m[1] !== 71 || m[3] !== 116 || m[m.length - 1] !== 247) return null;
+  for (let i = 4; i < m.length - 1; i++) if (m[i] > 127) return null;
+  return { slot: m[4], v: Uint8Array.from(m.slice(5, 45)), nameBytes: Uint8Array.from(m.slice(45, 57)) };
+}
+
+// src/virtual.js
+var VirtualVX90 = class _VirtualVX90 {
+  static time(v) {
+    return 2e-3 * 5e3 ** (v / 100);
+  }
+  constructor(bank) {
+    this.bank = bank.map(clonePatch);
+    this.cur = 0;
+    this.edit = clonePatch(this.bank[0]);
+    this.editMode = true;
+    this.protect = false;
+    this.lfoTrig = false;
+    this.arp = { on: 0, mode: 0, oct: 0, hold: 0, clock: 0, rate: 1, gate: 1, tempo: 5 };
+    this.log = [];
+  }
+  receive(m) {
+    const out = [];
+    if (m[0] === 240 && isBankStart(m)) {
+      try {
+        this.bank = parseBank(m).patches;
+        this.edit = clonePatch(this.bank[this.cur]);
+        this.log.push("bank loaded");
+      } catch {
+      }
+      return out;
+    }
+    if (m[0] === 240 && m[1] === 71 && m[3] === 117 && m.length === 6 && m[4] < 101) {
+      const pt = m[4] === 100 ? this.edit : this.bank[m[4]];
+      return [storePatch(m[4], pt, m[2])];
+    }
+    if (m[0] === 240 && m[1] === 71 && m[3] === 116 && m.length === PATCH_MSG_LEN) {
+      const r = parsePatchMessage(m);
+      if (r && !this.protect && r.slot < 101) {
+        const pt = { v: r.v, nameBytes: r.nameBytes };
+        if (r.slot === 100) this.edit = pt;
+        else this.bank[r.slot] = pt;
+        this.log.push(`store ${r.slot}`);
+      }
+      return out;
+    }
+    if ((m[0] & 240) === 176 && m[1] === 75) {
+      this.lfoTrig = m[2] >= 64;
+      this.log.push(`lfo trigger ${this.lfoTrig ? "on" : "off"}`);
+      return out;
+    }
+    if ((m[0] & 240) === 176 && m[1] >= 76 && m[1] <= 83) {
+      const k = Object.keys(ARP).find((x) => ARP[x].cc === m[1]), s = ARP[k].send;
+      let i = 0;
+      for (let n = 0; n < s.length; n++) if (m[2] >= s[n]) i = n;
+      this.arp[k] = i;
+      this.log.push(`arp ${k}=${i}`);
+      return out;
+    }
+    if ((m[0] & 240) === 176) {
+      const p = byCC.get(m[1]);
+      if (p && this.editMode) {
+        this.edit.v[p.i] = fromCC(p, m[2]);
+        this.log.push(`cc ${m[1]}=${m[2]}`);
+      }
+      return out;
+    }
+    if ((m[0] & 240) === 192) {
+      this.cur = m[1] % NPAT;
+      this.edit = clonePatch(this.bank[this.cur]);
+      this.log.push(`pc ${m[1]}`);
+    }
+    return out;
+  }
+  write(n) {
+    this.bank[n % NPAT] = clonePatch(this.edit);
+  }
+  // the WRITE button
+  /**
+   * Demo audio for the measuring page: a saw wave shaped by the edit buffer with a made-up (but known) envelope model, so the
+   * measuring tools can be tried, and tested, without a synth. Not what the real unit does.
+   * Times: 2 ms to 10 s on the knob (exponential), linear attack, exponential decay and release (time constant = time / 3).
+   */
+  renderNote(note, vel, hold, tail, sr = 48e3) {
+    const v = (k) => this.edit.v[byKey[k].i], n = Math.round((hold + tail) * sr), out = new Float32Array(n), t = _VirtualVX90.time;
+    const env = (a, d, s, r) => {
+      const e = new Float32Array(n);
+      let lvl = 0, st = 0;
+      for (let i = 0; i < n; i++) {
+        const tm = i / sr;
+        if (tm < hold) {
+          if (st === 0) {
+            lvl += 1 / (Math.max(t(a), 1 / sr) * sr);
+            if (lvl >= 1) {
+              lvl = 1;
+              st = 1;
+            }
+          } else lvl = s + (lvl - s) * Math.exp(-3 / (Math.max(t(d), 1 / sr) * sr));
+        } else lvl *= Math.exp(-3 / (Math.max(t(r), 1 / sr) * sr));
+        e[i] = lvl;
+      }
+      return e;
+    };
+    const ea = env(v("a_a"), v("a_d"), v("a_s") / 100, v("a_r")), eo = env(v("o_a"), v("o_d"), v("o_s") / 100, v("o_r")), f0 = 440 * 2 ** ((note - 69) / 12), depth = v("vcoeg") / 100 * 1200;
+    const gain = (vel / 127) ** (1 + (50 - v("vcavel")) / 100) * v("level") / 100;
+    let ph = 0;
+    for (let i = 0; i < n; i++) {
+      ph += f0 * 2 ** (depth * eo[i] / 1200) / sr;
+      ph -= Math.floor(ph);
+      out[i] = (2 * ph - 1) * ea[i] * gain * 0.8;
+    }
+    return { x: out, sr };
+  }
+  /** what the unit sends when the user starts a tape save */
+  tapeSave() {
+    return buildBank(this.bank);
+  }
+};
+
+// src/midi.js
+var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+var Link = class {
+  constructor() {
+    this.access = null;
+    this.out = null;
+    this.inp = null;
+    this.demo = null;
+    this.taps = /* @__PURE__ */ new Set();
+    this.channel = 0;
+  }
+  get connected() {
+    return !!(this.demo || this.out);
+  }
+  async connect() {
+    if (!navigator.requestMIDIAccess) throw new Error("This browser has no Web MIDI (Chrome, Edge, Brave and Firefox have)");
+    this.access = await navigator.requestMIDIAccess({ sysex: true });
+    return this.ports();
+  }
+  ports() {
+    return { outs: [...this.access.outputs.values()], ins: [...this.access.inputs.values()] };
+  }
+  pick(outId, inId) {
+    if (this.inp) this.inp.onmidimessage = null;
+    this.out = this.access.outputs.get(outId) || null;
+    this.inp = this.access.inputs.get(inId) || null;
+    if (this.inp) this.inp.onmidimessage = (e) => this.emit(e.data);
+  }
+  startDemo(bank) {
+    this.demo = new VirtualVX90(bank);
+    return this.demo;
+  }
+  stopDemo() {
+    this.demo = null;
+  }
+  emit(m) {
+    for (const t of [...this.taps]) t(m);
+  }
+  send(m) {
+    if (this.demo) {
+      const r = this.demo.receive(m);
+      setTimeout(() => r.forEach((x) => this.emit(x)), 0);
+    } else if (this.out) this.out.send(m);
+  }
+  /**
+   * Listens for a bank dump. The user starts it on the synth (TAPE, then SAVE); we cannot ask for one.
+   * Works if the browser hands the message over whole or in pieces. Returns { promise, cancel }.
+   */
+  listenBank(onProgress = () => {
+  }) {
+    let buf = [], done, fail;
+    const promise = new Promise((res, rej) => {
+      done = res;
+      fail = rej;
+    });
+    const tap = (m) => {
+      if (!buf.length && !isBankStart(m)) return;
+      for (const x of m) if (x < 248) buf.push(x);
+      onProgress(buf.length);
+      if (buf[buf.length - 1] === 247) {
+        this.taps.delete(tap);
+        done(Uint8Array.from(buf));
+      }
+    };
+    this.taps.add(tap);
+    return { promise, cancel: () => {
+      this.taps.delete(tap);
+      fail(new Error("cancelled"));
+    } };
+  }
+};
+function readSlot(link2, slot, timeout = 800) {
+  return new Promise((resolve, reject) => {
+    let buf = null, done = false;
+    const finish = (fn, x) => {
+      if (done) return;
+      done = true;
+      clearTimeout(t);
+      link2.taps.delete(tap);
+      fn(x);
+    };
+    const tap = (m) => {
+      for (const x of m) {
+        if (x === 240) buf = [240];
+        else if (x === 247) {
+          if (buf) {
+            buf.push(247);
+            const r = parsePatchMessage(buf);
+            buf = null;
+            if (r && r.slot === slot) return finish(resolve, r);
+          }
+        } else if (x >= 128) buf = null;
+        else if (buf) buf.push(x);
+      }
+    };
+    const t = setTimeout(() => finish(reject, new Error("no valid answer")), timeout);
+    link2.taps.add(tap);
+    link2.send(readRequest(slot));
+  });
+}
+async function readBank(link2, { onProgress = () => {
+}, state: state2 = {}, timeout = 800 } = {}) {
+  const patches = Array(NPAT).fill(null), failed = [];
+  for (let s = 0; s < NPAT; s++) {
+    if (state2.cancel) throw new Error("cancelled");
+    onProgress(s);
+    let r = null;
+    for (let k = 0; k < 2 && !r; k++) {
+      try {
+        r = await readSlot(link2, s, timeout);
+      } catch {
+        await sleep(link2.demo ? 0 : 150);
+      }
+    }
+    if (r) patches[s] = { v: r.v, nameBytes: r.nameBytes };
+    else failed.push(s);
+  }
+  return { patches, failed };
+}
+async function restoreBank(link2, patches, { onProgress = () => {
+}, state: state2 = {}, timeout = 800 } = {}) {
+  const same = (r, pt) => r.v.every((x, i) => x === (pt.v[i] & 127)) && r.nameBytes.every((x, i) => x === (pt.nameBytes[i] & 127));
+  for (let s = 0; s < NPAT; s++) {
+    if (state2.cancel) throw new Error("cancelled");
+    onProgress(s);
+    const pt = patches[s];
+    let ok = false;
+    for (let k = 0; k < 2 && !ok; k++) {
+      link2.send(storePatch(s, pt));
+      await sleep(link2.demo ? 0 : 40);
+      try {
+        ok = same(await readSlot(link2, s, timeout), pt);
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) return { done: s, stoppedAt: s };
+  }
+  return { done: NPAT, stoppedAt: -1 };
+}
+
+// src/gen.js
+var SETUP = /* @__PURE__ */ new Set(["sampler", "assign", "port", "detune", "bendo", "bendf", "wmod", "split", "splitpt"]);
+var isGen = (p) => !SETUP.has(p.key);
+var GEN_SECTIONS = ["osc", "filter", "ega", "ego", "vca", "lfo"];
+var keysOf = (g) => PARAMS.filter((p) => p.group === g && isGen(p)).map((p) => p.key);
+var STYLES = { any: "Any sound", pluck: "Pluck", pad: "Pad", bass: "Bass", lead: "Lead", drone: "Drone", perc: "Percussion" };
+function proposals(style, rnd) {
+  const r = (a, b) => Math.round(a + rnd() * (b - a)), pick2 = (n) => Math.floor(rnd() * n), one = (...a) => a[pick2(a.length)];
+  const v = {
+    oct: pick2(10) < 6 ? 1 : pick2(4),
+    wave: pick2(4),
+    pw: r(10, 90),
+    pwm: pick2(3) ? 0 : r(10, 70),
+    vcoeg: pick2(5) ? 0 : r(0, 40),
+    cut: r(25, 100),
+    res: pick2(3) ? r(0, 40) : r(40, 90),
+    owfm: pick2(3) ? 0 : r(0, 60),
+    vcfeg: r(20, 95),
+    keyf: r(0, 100),
+    vcfvel: r(35, 75),
+    hpf: pick2(3) ? 0 : r(0, 40),
+    egsel: pick2(2),
+    a_a: pick2(2) ? r(0, 15) : r(15, 80),
+    a_d: r(15, 80),
+    a_s: r(30, 100),
+    a_r: r(5, 70),
+    o_a: pick2(2) ? 0 : r(0, 60),
+    o_d: r(10, 80),
+    o_s: r(0, 100),
+    o_r: r(5, 70),
+    noise: pick2(5) ? 0 : 1,
+    bal: r(40, 95),
+    level: r(75, 100),
+    vcavel: r(35, 75),
+    chorus: pick2(3),
+    lfodest: pick2(3) ? pick2(4) : 0,
+    lfowave: pick2(5),
+    lfofreq: r(5, 80),
+    lfodepth: r(0, 70),
+    lfodelay: pick2(3) ? 0 : r(0, 60)
+  };
+  const set = (o) => Object.assign(v, o);
+  if (style === "pluck") set({ a_a: r(0, 3), a_d: r(25, 60), a_s: r(0, 25), a_r: r(5, 30), o_a: 0, o_d: r(20, 55), o_s: r(0, 20), o_r: r(5, 30), vcfeg: r(70, 100), cut: r(35, 75), res: r(0, 50), level: r(85, 100), egsel: one(0, 1), lfodepth: r(0, 25) });
+  else if (style === "pad") set({ oct: 1, a_a: r(30, 80), a_d: r(30, 70), a_s: r(60, 100), a_r: r(40, 85), o_a: r(20, 70), o_d: r(30, 70), o_s: r(40, 100), o_r: r(40, 85), cut: r(30, 70), res: r(0, 35), chorus: one(1, 2), lfodest: one(0, 2, 3), lfofreq: r(5, 30), lfodepth: r(5, 40), lfodelay: r(0, 60), level: r(80, 100), wave: one(0, 2, 3) });
+  else if (style === "bass") set({ oct: one(0, 0, 0, 1), wave: one(0, 2, 3), a_a: r(0, 2), a_d: r(30, 60), a_s: r(40, 80), a_r: r(5, 25), o_a: 0, o_d: r(25, 60), o_s: r(10, 50), o_r: r(5, 25), cut: r(20, 55), res: r(15, 60), vcfeg: r(65, 90), vcoeg: 0, hpf: 0, level: r(85, 100), lfodest: 0, egsel: 1 });
+  else if (style === "lead") set({ oct: one(1, 1, 2), wave: one(0, 2, 3), a_a: r(0, 8), a_d: r(30, 70), a_s: r(80, 100), a_r: r(10, 35), o_a: r(0, 10), o_d: r(25, 65), o_s: r(60, 100), o_r: r(10, 35), cut: r(55, 100), res: r(10, 55), vcfeg: r(55, 80), lfodest: 1, lfowave: one(2, 0), lfofreq: r(35, 65), lfodepth: r(10, 35), lfodelay: r(20, 70), level: r(85, 100) });
+  else if (style === "drone") set({ oct: one(0, 1), a_a: r(40, 90), a_d: r(30, 80), a_s: 100, a_r: r(60, 95), o_a: r(30, 80), o_d: r(30, 80), o_s: r(70, 100), o_r: r(60, 95), cut: r(20, 60), res: r(10, 60), chorus: one(1, 2), lfodest: one(2, 3), lfowave: one(2, 4), lfofreq: r(2, 25), lfodepth: r(25, 70), lfodelay: 0, level: r(80, 100), owfm: r(0, 50) });
+  else if (style === "perc") {
+    const kick = pick2(2) === 0;
+    set({
+      noise: pick2(2),
+      bal: r(20, 75),
+      a_a: 0,
+      a_d: r(15, 40),
+      a_s: 0,
+      a_r: r(5, 20),
+      o_a: 0,
+      o_d: kick ? r(18, 35) : r(10, 30),
+      o_s: 0,
+      o_r: r(5, 20),
+      level: r(88, 100),
+      lfodepth: 0,
+      lfodest: 0,
+      chorus: 0,
+      egsel: 0,
+      ...kick ? { oct: one(0, 1), wave: one(1, 2), vcoeg: r(55, 100), cut: r(25, 55), res: r(0, 30), vcfeg: r(55, 85) } : { oct: one(1, 2, 3), wave: one(0, 2, 3), vcoeg: 0, cut: r(45, 100), res: r(30, 75), vcfeg: r(65, 100), hpf: r(10, 50), owfm: r(20, 80) }
+    });
+  }
+  return v;
+}
+var clampKey = (k, x) => clampVal(byKey[k], x);
+function generate(base, { style = "any", locks = /* @__PURE__ */ new Set(), rnd = Math.random } = {}) {
+  const pt = clonePatch(base), v = proposals(style, rnd);
+  for (const p of PARAMS) {
+    if (!isGen(p) || locks.has(p.key) || v[p.key] === void 0) continue;
+    pt.v[p.i] = clampKey(p.key, v[p.key]);
+  }
+  keepPulseWidth(pt, base, locks);
+  keepBalance(pt, base, locks);
+  return pt;
+}
+function keepPulseWidth(pt, base, locks) {
+  if (pt.v[byKey.wave.i] !== 2) {
+    for (const k of ["pw", "pwm"]) if (!locks.has(k)) pt.v[byKey[k].i] = base.v[byKey[k].i];
+  }
+}
+function keepBalance(pt, base, locks) {
+  if (pt.v[byKey.noise.i] === 0 && !locks.has("bal")) pt.v[byKey.bal.i] = 100;
+}
+var gauss = (rnd) => (rnd() + rnd() + rnd() - 1.5) / 0.5;
+function mutate(base, amount, { locks = /* @__PURE__ */ new Set(), sections = {}, rnd = Math.random } = {}) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const pt = clonePatch(base);
+    for (const p of PARAMS) {
+      if (!isGen(p) || locks.has(p.key)) continue;
+      const a = sections[p.group] ?? amount;
+      if (!(a > 0)) continue;
+      const cur2 = pt.v[p.i];
+      if (p.kind === "choice") {
+        if (rnd() < a * 0.4) {
+          const n = p.choices.length;
+          let x = Math.floor(rnd() * (n - 1));
+          if (x >= cur2) x++;
+          pt.v[p.i] = x;
+        }
+      } else if (rnd() < 0.3 + 0.7 * a) pt.v[p.i] = clampKey(p.key, cur2 + gauss(rnd) * a * 40);
+    }
+    if (pt.v[byKey.level.i] < 60 && !locks.has("level")) pt.v[byKey.level.i] = 60;
+    keepPulseWidth(pt, base, locks);
+    keepBalance(pt, base, locks);
+    if (pt.v.some((x, i) => x !== base.v[i])) return pt;
+  }
+  return clonePatch(base);
+}
+var ADJ = ["VELVET", "AMBER", "HOLLOW", "GLASS", "NEON", "DUSTY", "SILKEN", "RUSTY", "COSMIC", "LUNAR", "FROZEN", "WARM", "BRIGHT", "SOFT", "WILD", "DEEP", "PALE", "GOLDEN", "MISTY", "ELECTRIC", "SLOW", "TINY", "OLD", "NIGHT", "SUNNY", "IRON", "PAPER", "LOST", "RED", "BLUE"];
+var NOUN = ["LAGOON", "ORGAN", "BELL", "PULSE", "HORN", "CHOIR", "DRIFT", "SPARK", "TIDE", "FLUTE", "MIST", "STRING", "ECHO", "DREAM", "RIVER", "GHOST", "ENGINE", "GARDEN", "ROBOT", "COMET", "PIANO", "HARP", "BRASS", "WAVE", "STORM", "CLOUD", "FOREST", "MOTOR", "SIGNAL", "ATTIC"];
+function randomName(rnd = Math.random) {
+  for (let i = 0; i < 50; i++) {
+    const a = ADJ[Math.floor(rnd() * ADJ.length)], n = NOUN[Math.floor(rnd() * NOUN.length)];
+    if (a.length + 1 + n.length <= NAMELEN) return `${a} ${n}`;
+  }
+  return "NEW SOUND";
+}
+
+// src/knobs.js
+var NS = "http://www.w3.org/2000/svg";
+var el = (n, a = {}, p) => {
+  const e = document.createElementNS(NS, n);
+  for (const k in a) e.setAttribute(k, a[k]);
+  p && p.append(e);
+  return e;
+};
+var uid = 0;
+function knob(host, opts) {
+  const { title, lo, hi, hint = "", fmt, onInput, frozen } = opts;
+  const w = document.createElement("div");
+  w.className = "knob";
+  w.title = `${hint ? hint + ". " : ""}${lo} to ${hi}. Drag up or down, or click it and then scroll.`;
+  w.innerHTML = `<div class="t">${title}</div>`;
+  const s = el("svg", { width: 64, height: 60, viewBox: "-32 -30 64 60" });
+  w.append(s);
+  const id = `kg${++uid}`, defs = el("defs", {}, s);
+  const rg = el("radialGradient", { id: id + "b", cx: "40%", cy: "35%" }, defs);
+  el("stop", { offset: "0", "stop-color": "#5c5c5f" }, rg);
+  el("stop", { offset: "1", "stop-color": "#38383b" }, rg);
+  const cg = el("radialGradient", { id: id + "c", cx: "38%", cy: "30%" }, defs);
+  el("stop", { offset: "0", "stop-color": "#f1ead4" }, cg);
+  el("stop", { offset: "1", "stop-color": "#d9cfae" }, cg);
+  const hg = el("radialGradient", { id: id + "h", cx: "35%", cy: "30%" }, defs);
+  el("stop", { offset: "0", "stop-color": "#fff", "stop-opacity": ".38" }, hg);
+  el("stop", { offset: ".5", "stop-color": "#fff", "stop-opacity": "0" }, hg);
+  const k = el("g", { transform: "scale(.6)" }, s);
+  for (let i = 0; i <= 10; i++) {
+    const a = (-135 + i * 27) * Math.PI / 180;
+    el("circle", { cx: Math.sin(a) * 47, cy: -Math.cos(a) * 47, r: i % 5 === 0 ? 2.1 : 1.5, fill: "#6d6a60", opacity: 0.9 }, k);
+  }
+  el("circle", { r: 36, fill: `url(#${id}b)`, stroke: "#1c1c1e", "stroke-width": 2 }, k);
+  el("circle", { r: 28, fill: "#707074", stroke: "#2a2a2c", "stroke-width": 1.5 }, k);
+  el("circle", { r: 28, fill: "none", stroke: "#a2a2a6", "stroke-width": 7, "stroke-dasharray": "2.2 2.6", opacity: 0.85 }, k);
+  const rot = el("g", {}, k);
+  el("circle", { r: 25, fill: `url(#${id}c)`, stroke: "rgba(0,0,0,.35)", "stroke-width": 1.2 }, rot);
+  el("circle", { r: 25, fill: `url(#${id}h)` }, rot);
+  el("line", { x1: 0, y1: -2, x2: 0, y2: -32, stroke: "#7d7d80", "stroke-width": 4.2 }, rot);
+  el("line", { x1: 1.4, y1: -2, x2: 1.4, y2: -31, stroke: "rgba(255,255,255,.35)", "stroke-width": 1 }, rot);
+  const v = document.createElement("div");
+  v.className = "v";
+  w.append(v);
+  let val = 0.5;
+  const draw = () => {
+    rot.setAttribute("transform", `rotate(${-135 + val * 270})`);
+    v.textContent = fmt ? fmt(val) : "";
+  };
+  const move = (x) => {
+    if (frozen && frozen()) return;
+    val = Math.max(0, Math.min(1, x));
+    draw();
+    onInput?.(val);
+  };
+  draw();
+  let y0 = null, v0 = 0;
+  let armed = false;
+  w.onpointerdown = (e) => {
+    armed = true;
+    y0 = e.clientY;
+    v0 = val;
+    w.setPointerCapture(e.pointerId);
+  };
+  w.onpointermove = (e) => {
+    if (y0 === null) return;
+    if (!(e.buttons & 1)) {
+      y0 = null;
+      return;
+    }
+    move(v0 + (y0 - e.clientY) / 160);
+  };
+  w.onpointerleave = () => {
+    if (y0 === null) armed = false;
+  };
+  w.onmousedown = (e) => e.preventDefault();
+  w.onpointerup = w.onpointercancel = () => {
+    y0 = null;
+    w.blur();
+  };
+  w.tabIndex = 0;
+  w.setAttribute("role", "slider");
+  w.setAttribute("aria-label", title);
+  w.onkeydown = (e) => {
+    const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+    if (d !== void 0) {
+      e.preventDefault();
+      move(val + d * (e.shiftKey ? 0.1 : 0.01));
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      move(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      move(1);
+    }
+  };
+  w.onwheel = (e) => {
+    if (!armed) return;
+    e.preventDefault();
+    move(val - Math.sign(e.deltaY) * 0.04);
+  };
+  host.append(w);
+  return { get value() {
+    return val;
+  }, set(x) {
+    val = Math.max(0, Math.min(1, x));
+    draw();
+  }, el: w };
+}
+
+// src/tape.js
+var TAPE_BYTES = 5200;
+var SYNC = 170;
+var TRAILER = 85;
+var CELLS = 17;
+var CELL_MS = 0.9912;
+function crossings(x, sr) {
+  const n = x.length, y = new Float32Array(n);
+  let prev = 0, prevOut = 0;
+  for (let i = 0; i < n; i++) {
+    const out2 = x[i] - prev + 0.995 * prevOut;
+    prev = x[i];
+    prevOut = out2;
+    y[i] = out2;
+  }
+  let pk = 0;
+  for (let i = 0; i < n; i += 7) {
+    const a = Math.abs(y[i]);
+    if (a > pk) pk = a;
+  }
+  const thr = Math.max(pk * 0.25, 1e-6), out = [];
+  let armed = false;
+  for (let i = 1; i < n; i++) {
+    if (y[i] < -thr) armed = true;
+    else if (armed && y[i] >= 0) {
+      const a = y[i - 1], b = y[i];
+      out.push((i - 1 + (b === a ? 0 : -a / (b - a))) / sr * 1e3);
+      armed = false;
+    }
+  }
+  return { ct: Float64Array.from(out), y };
+}
+function decodeTape(x, sr) {
+  const fail = (message) => ({ ok: false, bytes: new Uint8Array(0), damaged: new Uint8Array(0), nDamaged: 0, frames: 0, message, startMs: 0 });
+  if (!x || x.length < sr) return fail("The audio is too short to hold a tape dump");
+  const { ct, y: xf } = crossings(x, sr), np = ct.length - 1;
+  if (np < 2e3) return fail("No tape tone found. Check the file and its volume");
+  const p = new Float64Array(np), cls = new Uint8Array(np);
+  for (let k = 0; k < np; k++) {
+    p[k] = ct[k + 1] - ct[k];
+    cls[k] = p[k] < 0.62 ? 0 : p[k] > 0.9 ? 1 : 2;
+  }
+  const starts = [];
+  let run = 0, armed = false;
+  for (let k = 0; k < np; k++) {
+    if (cls[k] === 0) {
+      run++;
+      continue;
+    }
+    if (run >= 300) armed = true;
+    if (armed && run >= 11) starts.push(ct[k] + (cls[k] === 2 ? 0.25 : 0));
+    run = 0;
+  }
+  if (starts.length < 100) return fail("Found the tone but no data after the leader. Is this a VX90 or AX73 tape dump?");
+  const keep = [starts[0]];
+  for (let i = 1; i < starts.length; i++) if (starts[i] - keep[keep.length - 1] >= 15.4) keep.push(starts[i]);
+  const gaps = [];
+  for (let i = 1; i < keep.length; i++) {
+    const g = keep[i] - keep[i - 1];
+    if (g > 16 && g < 17.6) gaps.push(g);
+  }
+  gaps.sort((a2, b) => a2 - b);
+  const FT = gaps.length ? gaps[gaps.length >> 1] : CELL_MS * CELLS, T = FT / CELLS;
+  const tw = 2 * Math.PI, win = Math.max(2, Math.round(T / 1e3 * sr)), c1 = Math.cos(tw / (T * sr / 1e3)), s1 = Math.sin(tw / (T * sr / 1e3)), c2 = Math.cos(2 * tw / (T * sr / 1e3)), s2 = Math.sin(2 * tw / (T * sr / 1e3));
+  const cell = (t0) => {
+    const n0 = Math.ceil(t0 * sr / 1e3), ph0 = (n0 / sr * 1e3 - t0) / T * tw;
+    let r1 = Math.cos(ph0), q1 = -Math.sin(ph0), r2 = Math.cos(2 * ph0), q2 = -Math.sin(2 * ph0), i1 = 0, j1 = 0, i2 = 0, j2 = 0;
+    for (let n = n0, e = Math.min(xf.length, n0 + win); n < e; n++) {
+      const v = xf[n];
+      i1 += v * r1;
+      j1 += v * q1;
+      i2 += v * r2;
+      j2 += v * q2;
+      let t = r1 * c1 - q1 * -s1;
+      q1 = r1 * -s1 + q1 * c1;
+      r1 = t;
+      t = r2 * c2 - q2 * -s2;
+      q2 = r2 * -s2 + q2 * c2;
+      r2 = t;
+    }
+    return [i1 * i1 + j1 * j1, i2 * i2 + j2 * j2];
+  };
+  const margin = (e, want) => {
+    const t = e[0] + e[1] + 1e-18;
+    return (want === 1 ? e[1] - e[0] : e[0] - e[1]) / t;
+  };
+  const bytes = [], bad = [], maxFrames = Math.min(5400, Math.floor((x.length / sr * 1e3 - keep[0]) / FT));
+  let pos = keep[0], poor = true;
+  for (let fi = 0; fi < maxFrames; fi++) {
+    const span = fi === 0 ? 0.7 : poor ? 0.6 : 0.25, step = fi === 0 ? 0.05 : 0.05;
+    let best = -1e9, bs = pos, bm = null;
+    for (let sh = -span; sh <= span + 1e-9; sh += step) {
+      const t = pos + sh, m = [];
+      let sc = 0;
+      for (let b = 0; b < CELLS; b++) {
+        const e = cell(t + b * T);
+        m.push(e);
+        sc += Math.abs(margin(e, 1));
+      }
+      sc += 2 * margin(m[0], 0);
+      for (let b = 9; b < CELLS; b += 2) sc += 2 * margin(m[b], 1);
+      if (sc > best) {
+        best = sc;
+        bs = t;
+        bm = m;
+      }
+    }
+    let v = 0, wrong = 0;
+    if (margin(bm[0], 0) < 0.1) wrong++;
+    for (let b = 1; b <= 8; b++) if (margin(bm[b], 1) > 0) v |= 1 << b - 1;
+    for (let b = 9; b < CELLS; b += 2) if (margin(bm[b], 1) < 0.1) wrong++;
+    poor = wrong > 0;
+    bytes.push(v);
+    bad.push(wrong ? 1 : 0);
+    pos = bs + FT;
+    if (fi > 8 && bytes.indexOf(SYNC) >= 0 && bytes.length >= bytes.indexOf(SYNC) + 1 + TAPE_BYTES + 3) break;
+    if (fi === 8 && bytes.indexOf(SYNC) < 0) break;
+  }
+  const a = bytes.indexOf(SYNC);
+  if (a < 0 || a > 8) return fail("No sync byte (0xAA) after the leader");
+  const data = bytes.slice(a + 1, a + 1 + TAPE_BYTES), dmg = bad.slice(a + 1, a + 1 + TAPE_BYTES);
+  if (data.length < TAPE_BYTES) return fail(`Only ${data.length} of ${TAPE_BYTES} bytes were found. The recording may be cut short or too quiet`);
+  const nDamaged = dmg.reduce((s, v) => s + v, 0) + (bad[a] ? 1 : 0);
+  return { ok: true, bytes: Uint8Array.from(data), damaged: Uint8Array.from(dmg), nDamaged, frames: bytes.length, startMs: keep[0], message: nDamaged ? `${nDamaged} bytes looked damaged` : "Clean read" };
+}
+var bankFromTape = (bytes) => Uint8Array.from([240, 71, 123, 115, ...bytes, 247]);
+function tapeBytesFromBank(syx) {
+  if (syx.length !== TAPE_BYTES + 5 || syx[0] !== 240 || syx[syx.length - 1] !== 247) throw new Error("Not a 5205 byte VX90 bank");
+  return syx.slice(4, 4 + TAPE_BYTES);
+}
+function encodeTape(bytes, sr = 44100, { level = 0.7, leaderS = 4, trailerFrames = 40, silenceS = 0.3 } = {}) {
+  if (bytes.length !== TAPE_BYTES) throw new Error("A tape dump is 5200 bytes");
+  const cells = [];
+  const ones = (n2) => {
+    for (let i = 0; i < n2; i++) cells.push(1);
+  };
+  ones(Math.round(leaderS * 1e3 / CELL_MS));
+  const frame = (v) => {
+    cells.push(0);
+    for (let b = 0; b < 8; b++) cells.push(v >> b & 1);
+    ones(8);
+  };
+  frame(SYNC);
+  for (const v of bytes) frame(v);
+  for (let i = 0; i < trailerFrames; i++) frame(TRAILER);
+  const lead = Math.round(silenceS * sr), cellN = CELL_MS / 1e3 * sr, n = Math.ceil(cells.length * cellN);
+  const out = new Float32Array(lead + n + lead);
+  let phase = 0;
+  for (let i = 0; i < n; i++) {
+    const c = cells[Math.min(cells.length - 1, Math.floor(i / cellN))];
+    phase += (c ? 2 : 1) / cellN;
+    out[lead + i] = Math.sin(2 * Math.PI * phase) * level;
+  }
+  return out;
+}
+function wavBytes(samples, sr = 44100) {
+  const n = samples.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), w = (o, s) => {
+    for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i));
+  };
+  w(0, "RIFF");
+  v.setUint32(4, 36 + n * 2, true);
+  w(8, "WAVEfmt ");
+  v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true);
+  v.setUint32(28, sr * 2, true);
+  v.setUint16(32, 2, true);
+  v.setUint16(34, 16, true);
+  w(36, "data");
+  v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i])) * 32767, true);
+  return new Uint8Array(buf);
+}
+
+// src/factory.js
+var B64 = [
+  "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",
+  "AiQAFAIAAAAMKDEAMFdJTkQgU1lOICAgIA=="
+].join("");
+var FACTORY_UNSURE = [];
+var cache = null;
+function factoryPatches() {
+  if (!cache) {
+    const raw = Uint8Array.from(atob(B64), (c) => c.charCodeAt(0));
+    cache = parseBank(Uint8Array.from([240, 71, 123, 115, ...raw, 247])).patches;
+  }
+  return cache.map((p) => ({ v: Uint8Array.from(p.v), nameBytes: Uint8Array.from(p.nameBytes) }));
+}
+function isFactory(n, pt) {
+  const f = factoryPatches()[n];
+  return f.v.every((x, i) => x === pt.v[i]) && f.nameBytes.every((x, i) => x === pt.nameBytes[i]);
+}
+
+// src/app.js
+var $ = (id) => document.getElementById(id);
+var state = { work: makePatch("INIT"), base: makePatch("INIT"), kind: "slot", ref: 0, scratch: [], locks: /* @__PURE__ */ new Set(), freeze: false, hist: { past: [], future: [] }, bank: makeBank(), sel: 0, edited: /* @__PURE__ */ new Set(), clip: null, fileName: "", undo: [], undoKey: "", undoAt: 0 };
+var link = new Link();
+var controls = [];
+var sendState = null;
+var logEl = $("log");
+function log(msg) {
+  const t = (/* @__PURE__ */ new Date()).toTimeString().slice(0, 8);
+  logEl.textContent += `${t}  ${msg}
+`;
+  logEl.scrollTop = logEl.scrollHeight;
+}
+var cur = () => state.work;
+var num = (n) => String(n).padStart(2, "0");
+function download(name, bytes) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2e3);
+}
+var snap = () => ({ bytes: buildBank(state.bank), sel: state.sel, edited: new Set(state.edited), work: clonePatch(state.work), base: clonePatch(state.base), kind: state.kind, ref: state.ref });
+function pushUndo(key = "") {
+  const now = Date.now();
+  if (key && key === state.undoKey && now - state.undoAt < 1e3) {
+    state.undoAt = now;
+    return;
+  }
+  state.undo.push(snap());
+  if (state.undo.length > 60) state.undo.shift();
+  state.undoKey = key;
+  state.undoAt = now;
+  $("pUndo").disabled = false;
+}
+function undo() {
+  const s = state.undo.pop();
+  if (!s) return;
+  const was = buildBank(state.bank), differs = [];
+  for (let n = 0; n < NPAT; n++) {
+    const o = 4 + n * PSIZE;
+    for (let i = 0; i < PSIZE; i++) if (was[o + i] !== s.bytes[o + i]) {
+      differs.push(n);
+      break;
+    }
+  }
+  state.bank = parseBank(s.bytes).patches;
+  state.sel = s.sel;
+  state.edited = s.edited;
+  state.work = s.work;
+  state.base = s.base;
+  state.kind = s.kind;
+  state.ref = s.ref;
+  for (const n of differs) s.edited.add(n);
+  saveWork();
+  state.undoKey = "";
+  $("pUndo").disabled = !state.undo.length;
+  renderPats();
+  refresh();
+  save();
+  log("undone");
+  syncEdited();
+}
+var saveT = 0;
+function save() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    try {
+      let s = "";
+      for (const b of buildBank(state.bank)) s += String.fromCharCode(b);
+      localStorage.setItem("vx90rx.bank", btoa(s));
+    } catch {
+    }
+  }, 400);
+}
+function restore() {
+  try {
+    const s = localStorage.getItem("vx90rx.bank");
+    if (!s) return false;
+    const b = parseBank(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
+    state.bank = b.patches;
+    $("bankNote").textContent = "Restored from the last session.";
+    return true;
+  } catch {
+    return false;
+  }
+}
+var pats = $("pats");
+var dragFrom = -1;
+var dragLib = null;
+function renderPats() {
+  pats.textContent = "";
+  state.bank.forEach((pt, n) => {
+    const d = document.createElement("div");
+    d.className = "pat" + (n === state.sel ? " sel" : "") + (state.edited.has(n) ? " edited" : "");
+    d.tabIndex = 0;
+    d.setAttribute("role", "button");
+    d.draggable = true;
+    d.dataset.n = n;
+    d.innerHTML = `<span class="n">${num(n)}</span><span class="nm"></span>`;
+    d.querySelector(".nm").textContent = nameOf(pt) || "(blank)";
+    d.title = `Patch ${num(n)}: ${nameOf(pt)}`;
+    d.onclick = () => select(n);
+    d.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        select(n);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const m = Math.max(0, Math.min(NPAT - 1, n + (e.key === "ArrowRight" ? 1 : -1)));
+        select(m);
+        pats.children[m].focus();
+      }
+    };
+    d.ondragstart = (e) => {
+      dragFrom = n;
+      d.classList.add("ghost");
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", String(n));
+    };
+    d.ondragend = () => {
+      dragFrom = -1;
+      d.classList.remove("ghost");
+    };
+    d.ondragover = (e) => {
+      if (dragFrom >= 0 || dragLib) {
+        e.preventDefault();
+        d.classList.add("over");
+      }
+    };
+    d.ondragleave = () => d.classList.remove("over");
+    d.ondrop = (e) => {
+      e.preventDefault();
+      d.classList.remove("over");
+      if (dragLib) {
+        libToSlot(dragLib, n);
+        dragLib = null;
+      } else if (dragFrom >= 0 && dragFrom !== n) swap(dragFrom, n);
+      dragFrom = -1;
+    };
+    pats.append(d);
+  });
+}
+function tile(n) {
+  const d = pats.children[n];
+  if (!d) return;
+  d.classList.toggle("edited", state.edited.has(n));
+  d.querySelector(".nm").textContent = nameOf(state.bank[n]) || "(blank)";
+}
+function swap(a, b) {
+  pushUndo();
+  [state.bank[a], state.bank[b]] = [state.bank[b], state.bank[a]];
+  state.edited.add(a);
+  state.edited.add(b);
+  if (state.sel === a) state.sel = b;
+  else if (state.sel === b) state.sel = a;
+  if (state.kind === "slot") {
+    if (state.ref === a) state.ref = b;
+    else if (state.ref === b) state.ref = a;
+  }
+  renderPats();
+  refresh();
+  save();
+  saveWork();
+  log(`swapped patches ${num(a)} and ${num(b)}`);
+  syncEdited();
+}
+function select(n) {
+  if (isEdited()) pushUndo();
+  state.sel = n;
+  [...pats.children].forEach((d, i) => d.classList.toggle("sel", i === n));
+  loadWork(state.bank[n], "slot", n);
+  if (link.connected) {
+    link.send(programChange(link.channel, n));
+    sendPatchNow(link.demo ? 0 : 80);
+  }
+}
+var pending = /* @__PURE__ */ new Map();
+var liveT = 0;
+function live(p, v) {
+  if (!link.connected || p.cc == null) return;
+  if (p.key === "port" && !live.warned) {
+    live.warned = true;
+    log("Portamento sent live. If a note sticks, press Notes off: the synth can miss a Note Off when portamento changes while notes sound.");
+  }
+  pending.set(p.cc, ccFor(p, v));
+  if (liveT) return;
+  liveT = setTimeout(() => {
+    liveT = 0;
+    for (const [c, x] of pending) link.send(cc(link.channel, c, x));
+    pending.clear();
+  }, 25);
+}
+function workChanged() {
+  saveWork();
+  updateTag();
+}
+function setValue(p, v, from) {
+  const pt = cur();
+  v = clampVal(p, v);
+  if (pt.v[p.i] === v) return;
+  pushUndo(`v${state.kind}${state.ref}.${p.key}`);
+  pt.v[p.i] = v;
+  workChanged();
+  for (const c of controls) if (c.p === p && c !== from) c.set(v);
+  drawEnvs();
+  live(p, v);
+}
+function addControls(host, p) {
+  const max = maxOf(p);
+  if (p.kind === "choice") {
+    const l = document.createElement("label"), s = document.createElement("select"), nm = document.createElement("span");
+    nm.className = "nm";
+    nm.textContent = p.name;
+    l.append(nm, " ", s);
+    l.title = `${p.code}${p.hint ? ". " + p.hint : ""}`;
+    p.choices.forEach((c3, i) => s.append(new Option(c3, i)));
+    const c2 = { p, set: (v) => {
+      s.value = v;
+    }, nameEl: nm, sel: s };
+    s.onchange = () => setValue(p, +s.value, c2);
+    lockName(nm, p);
+    host.querySelector(".sels").append(l);
+    controls.push(c2);
+    return;
+  }
+  if (p.kind === "note") {
+    const w = document.createElement("div");
+    w.className = "note-in";
+    w.title = `${p.code}. ${p.hint}`;
+    const i = document.createElement("input"), t = document.createElement("span");
+    i.type = "number";
+    i.min = 0;
+    i.max = 127;
+    w.append(`${p.name} `, i, t);
+    const c2 = { p, set: (v) => {
+      i.value = v;
+      t.textContent = noteName(v);
+    } };
+    i.onchange = () => {
+      setValue(p, +i.value, c2);
+      c2.set(cur().v[p.i]);
+    };
+    host.querySelector(".sels").append(w);
+    controls.push(c2);
+    return;
+  }
+  const k = knob(host.querySelector(".krow"), { frozen: () => state.freeze && state.locks.has(p.key), title: p.name, lo: p.kind === "bipolar" ? "-50" : "0", hi: p.kind === "bend" ? "12" : p.kind === "bipolar" ? "+50" : "100", hint: `${p.code}${p.hint ? ". " + p.hint : ""}`, fmt: (x) => show(p, Math.round(x * max)), onInput: (x) => setValue(p, Math.round(x * max), c) });
+  const c = { p, set: (v) => k.set(v / max), nameEl: k.el.querySelector(".t") };
+  controls.push(c);
+  lockName(c.nameEl, p);
+}
+try {
+  $("libBox").open = localStorage.getItem("vx90rx.libopen") !== "0";
+} catch {
+}
+$("libBox").ontoggle = () => {
+  try {
+    localStorage.setItem("vx90rx.libopen", $("libBox").open ? "1" : "0");
+  } catch {
+  }
+};
+try {
+  $("patsBox").open = localStorage.getItem("vx90rx.patsopen") !== "0";
+} catch {
+}
+$("patsBox").ontoggle = () => {
+  try {
+    localStorage.setItem("vx90rx.patsopen", $("patsBox").open ? "1" : "0");
+  } catch {
+  }
+};
+function placeLfoTrigger() {
+  const g = $("grp_lfo"), l = $("lfoTrig").closest("label");
+  if (g && l) {
+    l.style.marginTop = "8px";
+    g.append(l);
+  }
+}
+function buildEditor() {
+  const ed = $("editor");
+  ed.textContent = "";
+  controls = [];
+  for (const [g, title] of GROUPS) {
+    const host = document.createElement("div");
+    host.className = "grp";
+    host.id = "grp_" + g;
+    host.innerHTML = `<h4><span>${title}</span>${GEN_SECTIONS.includes(g) ? LOCKBTN(g) : ""}</h4><div class="sels"></div><div class="krow"></div>`;
+    ed.append(host);
+    for (const p of PARAMS.filter((q) => q.group === g)) addControls(host, p);
+    if (g === "ega" || g === "ego") {
+      const cv = document.createElement("canvas");
+      cv.className = "env";
+      cv.id = "env_" + g;
+      host.append(cv);
+      new ResizeObserver(() => drawEnvs()).observe(cv);
+    }
+  }
+}
+function drawEnv(cv, a, d, s, r) {
+  const dpr = window.devicePixelRatio || 1, cw = cv.clientWidth || 300, ch = cv.clientHeight || 96, W = Math.round(cw * dpr), H = Math.round(ch * dpr);
+  if (cv.width !== W || cv.height !== H) {
+    cv.width = W;
+    cv.height = H;
+  }
+  const g = cv.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, cw, ch);
+  const mx = 10, top = 10, bot = ch - 10, L = cw - 2 * mx, y = (lv) => bot - lv / 100 * (bot - top);
+  const wa = a / 100 * 0.3 * L, wd = d / 100 * 0.3 * L, wh = 0.1 * L, wr = r / 100 * 0.3 * L, curve = (t) => (Math.exp(-4 * t) - Math.exp(-4)) / (1 - Math.exp(-4));
+  g.strokeStyle = "rgba(242,194,48,.18)";
+  g.lineWidth = 1;
+  g.beginPath();
+  for (const lv of [0, 50, 100]) {
+    g.moveTo(mx, Math.round(y(lv)) + 0.5);
+    g.lineTo(cw - mx, Math.round(y(lv)) + 0.5);
+  }
+  g.stroke();
+  const pts = [];
+  let x = mx;
+  pts.push([x, y(0)]);
+  x += wa;
+  pts.push([x, y(100)]);
+  for (let k = 1; k <= 24; k++) {
+    const t = k / 24;
+    pts.push([x + wd * t, y(s + (100 - s) * curve(t))]);
+  }
+  x += wd;
+  x += wh;
+  pts.push([x, y(s)]);
+  for (let k = 1; k <= 24; k++) {
+    const t = k / 24;
+    pts.push([x + wr * t, y(s * curve(t))]);
+  }
+  const path = () => {
+    g.beginPath();
+    pts.forEach(([px, py], n) => n ? g.lineTo(px, py) : g.moveTo(px, py));
+  };
+  path();
+  g.lineTo(pts[pts.length - 1][0], bot);
+  g.lineTo(mx, bot);
+  g.closePath();
+  g.fillStyle = "rgba(242,194,48,.14)";
+  g.fill();
+  path();
+  g.strokeStyle = "#f2c230";
+  g.lineWidth = 2.2;
+  g.lineJoin = "round";
+  g.lineCap = "round";
+  g.stroke();
+}
+var LOCK_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path class="shk" d="M5 7V5a3 3 0 0 1 6 0v2"/><path class="shk-open" d="M5 7V5a3 3 0 0 1 5.6-1.5"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg>';
+var LOCKBTN = (g) => `<button class="lockbtn" data-g="${g}" title="Lock this section: Generate and Mutate leave it alone. Shift-click to lock every other section instead." aria-label="Lock ${g}">${LOCK_SVG}</button>`;
+function titles() {
+  const f = cur().v[byKey.egsel.i] === 0, set = (g, t) => {
+    const h = $("grp_" + g)?.querySelector("h4");
+    if (h) h.textContent = t;
+  };
+  set("ega", f ? "Envelope A: VCA" : "Envelope A: VCA + filter");
+  set("ego", f ? "Envelope O: VCO + filter" : "Envelope O: VCO");
+}
+function drawEnvs() {
+  titles();
+  const v = cur().v, k = (x) => v[byKey[x].i];
+  for (const [id, pre] of [["env_ega", "a_"], ["env_ego", "o_"]]) {
+    const cv = $(id);
+    if (cv) drawEnv(cv, k(pre + "a"), k(pre + "d"), k(pre + "s"), k(pre + "r"));
+  }
+}
+function refresh() {
+  const pt = cur();
+  updateTag();
+  $("pname").value = nameOf(pt);
+  for (const c of controls) c.set(pt.v[c.p.i]);
+  const bad = PARAMS.filter((p) => !inRange(p, pt.v[p.i])).length, fac = state.kind === "slot" && isFactory(state.ref, pt);
+  $("pinfo").textContent = [state.kind === "slot" ? "" : "Not in a slot yet: use Save as patch", bad ? `${bad} value${bad === 1 ? "" : "s"} outside the usual range` : "", state.kind !== "slot" ? "" : fac ? "Same as the factory patch" : "Differs from the factory patch"].filter(Boolean).join(". ");
+  $("pFactory").disabled = state.kind !== "slot" || fac && isFactory(state.ref, state.bank[state.ref]);
+  $("pFactory").title = "Put the factory patch back in this slot (Undo brings your version back). The factory patches are a best reconstruction: a few may differ slightly from the original." + (FACTORY_UNSURE.includes(state.ref) ? " This is one of the few where the sources disagree." : "");
+  drawEnvs();
+}
+$("pname").oninput = () => {
+  pushUndo(`n${state.kind}${state.ref}`);
+  setName(cur(), $("pname").value);
+  workChanged();
+};
+$("pname").onchange = () => {
+  $("pname").value = nameOf(cur());
+};
+var gen = (p) => isGen(p);
+function lockName(el2, p) {
+  if (!gen(p)) return;
+  el2.classList.add("lockable");
+  el2.title = "Click to lock this: Generate and Mutate leave it alone. Shift-click locks everything else in the section.";
+  el2.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleParam(p, e.shiftKey);
+  });
+  el2.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  });
+}
+function toggleParam(p, shift) {
+  const keys = keysOf(p.group), others = keys.filter((k) => k !== p.key);
+  if (shift) {
+    const allOthers = others.every((k) => state.locks.has(k)) && !state.locks.has(p.key);
+    if (allOthers) others.forEach((k) => state.locks.delete(k));
+    else {
+      others.forEach((k) => state.locks.add(k));
+      state.locks.delete(p.key);
+    }
+  } else if (state.locks.has(p.key)) state.locks.delete(p.key);
+  else state.locks.add(p.key);
+  refreshLocks();
+}
+var secState = (g) => {
+  const ks = keysOf(g), n = ks.filter((k) => state.locks.has(k)).length;
+  return n === 0 ? 0 : n === ks.length ? 2 : 1;
+};
+function toggleSection(g, shift) {
+  if (shift) {
+    const others = GEN_SECTIONS.filter((x) => x !== g), done = others.every((x) => secState(x) === 2) && secState(g) === 0;
+    for (const x of GEN_SECTIONS) for (const k of keysOf(x)) {
+      if (done) state.locks.delete(k);
+      else if (x === g) state.locks.delete(k);
+      else state.locks.add(k);
+    }
+  } else {
+    const all = secState(g) === 2;
+    for (const k of keysOf(g)) all ? state.locks.delete(k) : state.locks.add(k);
+  }
+  refreshLocks();
+}
+function refreshLocks() {
+  for (const c of controls) {
+    const on = state.locks.has(c.p.key);
+    c.nameEl?.classList.toggle("locked", on);
+    if (c.sel) c.sel.disabled = on && state.freeze;
+  }
+  for (const b of document.querySelectorAll(".lockbtn")) {
+    const s = secState(b.dataset.g);
+    b.classList.toggle("part", s === 1);
+    b.classList.toggle("all", s === 2);
+    b.closest(".grp, .secrow")?.classList.toggle("dim", s === 2);
+  }
+  $("gUnlock").hidden = state.locks.size === 0;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".lockbtn");
+  if (b) toggleSection(b.dataset.g, e.shiftKey);
+});
+$("gUnlock").onclick = () => {
+  state.locks.clear();
+  refreshLocks();
+};
+$("gFreeze").onchange = () => {
+  state.freeze = $("gFreeze").checked;
+  try {
+    localStorage.setItem("vx90rx.freeze", state.freeze ? "1" : "0");
+  } catch {
+  }
+  refreshLocks();
+};
+try {
+  state.freeze = localStorage.getItem("vx90rx.freeze") === "1";
+  $("gFreeze").checked = state.freeze;
+} catch {
+}
+for (const [k, n] of Object.entries(STYLES)) $("gStyle").append(new Option(n, k));
+var secFollow = {};
+var secTitle = { ...Object.fromEntries(GROUPS), vca: "Amplifier" };
+for (const g of GEN_SECTIONS) {
+  secFollow[g] = true;
+  const r = document.createElement("div");
+  r.className = "secrow";
+  r.innerHTML = `<span class="sn" title="Click to make this follow the main amount again">${secTitle[g]}</span>${LOCKBTN(g)}<input type="range" min="0" max="100" value="${$("gAmt").value}" id="sa_${g}"><output id="so_${g}">${$("gAmt").value}%</output>`;
+  $("gSecRows").append(r);
+  $("sa_" + g).oninput = () => {
+    secFollow[g] = false;
+    $("so_" + g).textContent = $("sa_" + g).value + "%";
+    r.classList.remove("follow");
+  };
+  r.querySelector(".sn").onclick = () => {
+    secFollow[g] = true;
+    $("sa_" + g).value = $("gAmt").value;
+    $("so_" + g).textContent = $("gAmt").value + "%";
+    r.classList.add("follow");
+  };
+  r.classList.add("follow");
+}
+$("gAmt").oninput = () => {
+  $("gAmtV").textContent = $("gAmt").value + "%";
+  for (const g of GEN_SECTIONS) if (secFollow[g]) {
+    $("sa_" + g).value = $("gAmt").value;
+    $("so_" + g).textContent = $("gAmt").value + "%";
+  }
+};
+function histButtons() {
+  $("gBack").disabled = !state.hist.past.length;
+  $("gFwd").disabled = !state.hist.future.length;
+}
+var histReset = () => {
+  state.hist = { past: [], future: [] };
+  histButtons();
+};
+function histStep(pt, msg) {
+  state.hist.past.push(clonePatch(cur()));
+  if (state.hist.past.length > 20) state.hist.past.shift();
+  state.hist.future = [];
+  replaceCurrent(pt, msg);
+  histButtons();
+}
+function doGenerate() {
+  const pt = generate(cur(), { style: $("gStyle").value, locks: state.locks });
+  setName(pt, randomName());
+  histStep(pt, `${workLabel()} generated (${STYLES[$("gStyle").value]})`);
+}
+function doMutate() {
+  const sections = {};
+  for (const g of GEN_SECTIONS) sections[g] = +$("sa_" + g).value / 100;
+  const pt = mutate(cur(), +$("gAmt").value / 100, { locks: state.locks, sections });
+  histStep(pt, `${workLabel()} mutated by ${$("gAmt").value}%`);
+}
+function histMove(from, to) {
+  const pt = state[from === "past" ? "hist" : "hist"][from].pop();
+  if (!pt) return;
+  state.hist[to].push(clonePatch(cur()));
+  replaceCurrent(pt, from === "past" ? "back" : "forward");
+  histButtons();
+}
+$("gGen").onclick = doGenerate;
+$("gMut").onclick = doMutate;
+$("gBack").onclick = () => histMove("past", "future");
+$("gFwd").onclick = () => histMove("future", "past");
+$("gName").onclick = () => {
+  pushUndo();
+  setName(cur(), randomName());
+  workChanged();
+  refresh();
+};
+function replaceCurrent(pt, msg) {
+  pushUndo();
+  state.work = pt;
+  workChanged();
+  refresh();
+  log(msg);
+  if (link.connected) sendPatchNow();
+}
+$("pCopy").onclick = () => {
+  state.clip = clonePatch(cur());
+  $("pPaste").disabled = false;
+  log(`copied the working patch (${workLabel()})`);
+};
+$("pPaste").onclick = () => {
+  if (!state.clip) return;
+  const pt = clonePatch(state.clip);
+  if (state.kind !== "slot") {
+    replaceCurrent(pt, `pasted into the working patch (${workLabel()})`);
+    return;
+  }
+  const n = state.ref;
+  pushUndo();
+  state.bank[n] = clonePatch(pt);
+  state.edited.add(n);
+  tile(n);
+  save();
+  loadWork(pt, "slot", n);
+  log(`pasted over patch ${num(n)}, name included`);
+  syncEdited();
+};
+$("pFactory").onclick = () => {
+  if (state.kind !== "slot") return;
+  const n = state.ref, pt = clonePatch(factoryPatches()[n]);
+  pushUndo();
+  state.bank[n] = clonePatch(pt);
+  state.edited.add(n);
+  tile(n);
+  save();
+  loadWork(pt, "slot", n);
+  log(`slot ${num(n)} restored to the factory patch`);
+  syncEdited();
+};
+$("pFactoryAll").onclick = () => {
+  if (!confirm("Replace all 100 patches with the factory patches? Undo brings your bank back.")) return;
+  pushUndo();
+  histReset();
+  state.bank = factoryPatches();
+  state.edited = /* @__PURE__ */ new Set();
+  state.fileName = "";
+  renderPats();
+  resyncWork();
+  save();
+  log("factory bank restored");
+};
+$("pInit").onclick = () => replaceCurrent(makePatch("INIT"), `working patch reset (${workLabel()})`);
+$("pUndo").onclick = undo;
+addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    undo();
+  }
+});
+function loadBank(bytes, name) {
+  const b = parseBank(bytes);
+  pushUndo();
+  histReset();
+  state.bank = b.patches;
+  state.edited = /* @__PURE__ */ new Set();
+  state.fileName = name;
+  state.sel = Math.min(state.sel, NPAT - 1);
+  renderPats();
+  resyncWork();
+  save();
+  $("bankNote").textContent = `${name}: ${NPAT} patches` + (b.problems.length ? `. Note: ${b.problems.join("; ")}.` : ".");
+  log(`loaded ${name}${b.problems.length ? " (" + b.problems.join("; ") + ")" : ""}`);
+}
+var isAudio = (f) => /^audio\//.test(f.type) || /\.(wav|mp3|m4a|aif|aiff|flac|ogg)$/i.test(f.name);
+async function openFile(f) {
+  if (isAudio(f)) return convertTape(f, { open: true });
+  try {
+    loadBank(new Uint8Array(await f.arrayBuffer()), f.name);
+  } catch (e) {
+    log(`${f.name}: ${e.message}`);
+    $("bankNote").textContent = e.message;
+  }
+}
+var tapeCtx = null;
+var audioCtx = () => tapeCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+var baseName = (f) => f.name.replace(/\.[^.]+$/, "");
+async function convertTape(f, { lib = false, open = false } = {}) {
+  $("tapeNote").textContent = `Reading ${f.name}\u2026`;
+  try {
+    const buf = await audioCtx().decodeAudioData(await f.arrayBuffer()), n = buf.length, mono = new Float32Array(n);
+    for (let c = 0; c < buf.numberOfChannels; c++) {
+      const d = buf.getChannelData(c);
+      for (let i = 0; i < n; i++) mono[i] += d[i] / buf.numberOfChannels;
+    }
+    await sleep(20);
+    const r = decodeTape(mono, buf.sampleRate);
+    if (!r.ok) {
+      $("tapeNote").textContent = `${f.name}: ${r.message}.`;
+      log(`tape ${f.name}: ${r.message}`);
+      return;
+    }
+    const syx = bankFromTape(r.bytes), probs = parseBank(syx).problems;
+    const dmg = /* @__PURE__ */ new Set();
+    r.damaged.forEach((v, i) => {
+      if (v) dmg.add(Math.floor(i / 52));
+    });
+    const bad = [...dmg].sort((x, y) => x - y);
+    let added = 0, skipped = 0;
+    if (lib) {
+      const init = makePatch("INIT"), tag = baseName(f).toLowerCase().replace(/[,]/g, " ").trim();
+      parseBank(syx).patches.forEach((pt, n2) => {
+        if (sameP(pt, init)) {
+          skipped++;
+          return;
+        }
+        if (libAddPatch(pt, [tag, ...dmg.has(n2) ? ["check"] : []].filter(Boolean))) added++;
+        else skipped++;
+      });
+      libPersist();
+      libRender();
+      $("libBox").open = true;
+    }
+    if (open) {
+      loadBank(syx, baseName(f) + ".syx");
+      if (bad.length) {
+        state.sel = bad[0];
+        renderPats();
+        loadWork(state.bank[state.sel], "slot", state.sel, { send: false });
+      }
+    }
+    $("tapeNote").textContent = `${f.name}: read ${NPAT} patches` + (lib ? `, ${added} added to the library${skipped ? ` (${skipped} skipped: empty or already there)` : ""}, tagged "${baseName(f).toLowerCase()}"${bad.length ? ' and "check" where damaged' : ""}.` : ".") + (bad.length ? ` The recording looks damaged in patch${bad.length > 1 ? "es" : ""} ${bad.map((v) => String(v).padStart(2, "0")).join(", ")}: check ${bad.length > 1 ? "them" : "it"} against another copy.` : " Every frame read cleanly.") + (probs.length ? ` Values out of range: ${probs.join("; ")}.` : "") + (save ? ` Saved ${baseName(f)}.syx.` : "") + (open ? " Opened in the app." : "");
+    log(`tape ${f.name}: ${r.message}${bad.length ? ", patches " + bad.join(" ") : ""}${lib ? `, ${added} added to the library` : ""}${open ? ", opened" : ""}`);
+  } catch (e) {
+    $("tapeNote").textContent = `${f.name}: the browser could not read this audio file (${e.message || e}).`;
+    log(`tape ${f.name}: ${e.message || e}`);
+  }
+}
+function convertAppBank() {
+  const wav = wavBytes(encodeTape(tapeBytesFromBank(buildBank(state.bank)), 44100, { level: 0.7 }), 44100), name = (state.fileName ? state.fileName.replace(/\.[^.]+$/, "") : "vx90rx-bank") + "-tape.wav";
+  download(name, wav);
+  $("tapeNote").textContent = `Saved ${name} (about ${Math.round(wav.length / 2 / 44100)} s).`;
+  log(`bank saved as tape audio (${name})`);
+}
+$("tapeToBank").onclick = () => $("fileTape").click();
+$("fileTape").onchange = () => {
+  const f = $("fileTape").files[0];
+  if (f) convertTape(f, { lib: true });
+  $("fileTape").value = "";
+};
+$("bankToTape").onclick = convertAppBank;
+$("openBank").onclick = () => $("fileBank").click();
+$("fileBank").onchange = () => {
+  const f = $("fileBank").files[0];
+  if (f) openFile(f);
+  $("fileBank").value = "";
+};
+addEventListener("dragover", (e) => {
+  if (e.dataTransfer && [...e.dataTransfer.types].includes("Files")) e.preventDefault();
+});
+addEventListener("drop", (e) => {
+  if (e.dataTransfer && e.dataTransfer.files.length) {
+    e.preventDefault();
+    openFile(e.dataTransfer.files[0]);
+  }
+});
+$("saveBank").onclick = () => {
+  download(state.fileName && /\.syx$/i.test(state.fileName) ? state.fileName : "vx90rx-bank.syx", buildBank(state.bank));
+  log("bank saved");
+};
+$("initBank").onclick = () => {
+  if (!confirm("Replace all 100 patches with empty INIT patches?")) return;
+  pushUndo();
+  state.bank = makeBank();
+  state.edited = /* @__PURE__ */ new Set();
+  state.fileName = "";
+  renderPats();
+  resyncWork();
+  save();
+  log("new empty bank");
+};
+for (let i = 1; i <= 16; i++) $("ch").append(new Option(i, i - 1));
+var midiPrefs = (() => {
+  try {
+    return JSON.parse(localStorage.getItem("vx90rx.midi")) || {};
+  } catch {
+    return {};
+  }
+})();
+function saveMidiPrefs() {
+  try {
+    const sel = (id) => {
+      const o = $(id).selectedOptions[0];
+      return { id: $(id).value, name: o ? o.textContent : "" };
+    };
+    localStorage.setItem("vx90rx.midi", JSON.stringify({ ch: +$("ch").value, out: sel("out"), inp: sel("inp") }));
+  } catch {
+  }
+}
+function restorePort(id, saved) {
+  if (!saved) return;
+  const o = [...$(id).options].find((x) => x.value === saved.id) || [...$(id).options].find((x) => saved.name && x.textContent === saved.name);
+  if (o) $(id).value = o.value;
+}
+if (Number.isInteger(midiPrefs.ch) && midiPrefs.ch >= 0 && midiPrefs.ch < 16) {
+  $("ch").value = midiPrefs.ch;
+  link.channel = midiPrefs.ch;
+}
+$("ch").onchange = () => {
+  link.channel = +$("ch").value;
+  saveMidiPrefs();
+};
+var needs = ["readBank", "restoreBank", "tune", "panic"];
+function ready() {
+  for (const id of needs) $(id).disabled = !link.connected;
+  $("tuneNote").hidden = !link.connected;
+}
+function fillPorts(ps) {
+  $("out").textContent = "";
+  $("inp").textContent = "";
+  for (const o of ps.outs) $("out").append(new Option(o.name, o.id));
+  for (const i of ps.ins) $("inp").append(new Option(i.name, i.id));
+  $("inp").prepend(new Option("(none)", ""));
+  $("inp").value = ps.ins[0]?.id || "";
+  restorePort("out", midiPrefs.out);
+  restorePort("inp", midiPrefs.inp);
+  pick();
+}
+function pick() {
+  link.pick($("out").value, $("inp").value);
+  ready();
+}
+$("out").onchange = $("inp").onchange = () => {
+  pick();
+  saveMidiPrefs();
+};
+$("connect").onclick = async () => {
+  try {
+    link.stopDemo();
+    const ps = await link.connect();
+    fillPorts(ps);
+    log(`MIDI connected: ${ps.outs.length} output${ps.outs.length === 1 ? "" : "s"}, ${ps.ins.length} input${ps.ins.length === 1 ? "" : "s"}`);
+  } catch (e) {
+    log(`MIDI: ${e.message}`);
+  }
+};
+$("demo").onclick = () => {
+  link.startDemo(state.bank);
+  $("out").innerHTML = "<option>Demo VX90</option>";
+  $("inp").innerHTML = "<option>Demo VX90</option>";
+  ready();
+  log("demo unit ready");
+};
+var sendRun = 0;
+function sendPatchNow(wait = 0) {
+  const id = ++sendRun, msgs = patchControllers(link.channel, cur()), label = workLabel();
+  (async () => {
+    if (wait) await sleep(wait);
+    let n = 0;
+    for (const m of msgs) {
+      if (id !== sendRun) return;
+      link.send(m);
+      n++;
+      await sleep(link.demo ? 0 : 8);
+    }
+    if (id !== sendRun) return;
+    if ($("lfoTrig").checked || sendPatchNow.lfoSent) {
+      link.send(lfoTrigger(link.channel, $("lfoTrig").checked));
+      sendPatchNow.lfoSent = true;
+    }
+    log(`${label} sent to the unit's working copy (${n} controllers). Save as patch keeps it in a slot.`);
+  })();
+}
+$("tune").onclick = () => {
+  link.send(tuneRequest());
+  log("tune request sent");
+};
+$("panic").onclick = () => {
+  link.send(allNotesOff(link.channel));
+  log("all notes off");
+};
+var MIDI_NOTE = "Controllers, Mono, patch reading, storing and restoring need the VX90rx OS firmware.";
+var needsReturn = () => {
+  if (link.demo || link.inp) return true;
+  log("Reading needs a MIDI input: pick the port that the synth's MIDI OUT is connected to.");
+  return false;
+};
+try {
+  $("lfoTrig").checked = localStorage.getItem("vx90rx.lfotrig") === "1";
+} catch {
+}
+$("lfoTrig").onchange = () => {
+  try {
+    localStorage.setItem("vx90rx.lfotrig", $("lfoTrig").checked ? "1" : "0");
+  } catch {
+  }
+  if (link.connected) {
+    link.send(lfoTrigger(link.channel, $("lfoTrig").checked));
+    sendPatchNow.lfoSent = true;
+    log(`LFO trigger ${$("lfoTrig").checked ? "on" : "off"} sent`);
+  }
+};
+var arpState = (() => {
+  const d = { on: 0, mode: 0, oct: 0, hold: 0, clock: 0, rate: 1, gate: 1, tempo: 15 };
+  try {
+    const s = JSON.parse(localStorage.getItem("vx90rx.arp") || "{}");
+    for (const k of Object.keys(d)) if (Number.isInteger(s[k]) && s[k] >= 0 && s[k] < ARP[k].choices.length) d[k] = s[k];
+  } catch {
+  }
+  d.on = 0;
+  return d;
+})();
+for (const k of ["on", "mode", "oct", "tempo", "rate", "gate", "hold", "clock"]) {
+  const a = ARP[k], l = document.createElement("label"), s = document.createElement("select");
+  l.textContent = a.label;
+  l.htmlFor = s.id = "arp_" + k;
+  a.choices.forEach((c, i) => s.append(new Option(c, i)));
+  s.value = arpState[k];
+  s.onchange = () => {
+    arpState[k] = +s.value;
+    try {
+      localStorage.setItem("vx90rx.arp", JSON.stringify(arpState));
+    } catch {
+    }
+    if (link.connected) {
+      link.send(arpSet(link.channel, k, arpState[k]));
+      log(`Arpeggiator ${a.label.toLowerCase()}: ${a.choices[arpState[k]]}`);
+    }
+  };
+  $("arpGrid").append(l, s);
+  needs.push(s.id);
+}
+ready();
+$("readBank").onclick = async () => {
+  if (!needsReturn()) return;
+  if (!confirm("Read all 100 patches from the synth?\nThis replaces the bank in the app (Undo brings it back). Patches that do not answer cleanly keep the app's copy.\nLeave the synth in normal play or edit mode, not TAPE.")) return;
+  syncRun++;
+  sendState = {};
+  $("readBank").disabled = true;
+  try {
+    const r = await readBank(link, { state: sendState, onProgress: (s) => {
+      $("midiNote").textContent = `reading patch ${num(s)} of ${NPAT}\u2026`;
+    } });
+    pushUndo();
+    histReset();
+    const got = r.patches.filter(Boolean).length;
+    state.bank = state.bank.map((pt, n) => r.patches[n] || pt);
+    for (let n = 0; n < NPAT; n++) if (r.patches[n]) state.edited.delete(n);
+    for (const n of r.failed) state.edited.add(n);
+    state.fileName = "";
+    renderPats();
+    resyncWork();
+    save();
+    $("bankNote").textContent = `Read ${got} of ${NPAT} patches from the synth.` + (r.failed.length ? ` No clean answer for patch${r.failed.length > 1 ? "es" : ""} ${r.failed.map(num).join(", ")}: the app kept its own copy (shown as edited).` : "");
+    log(`read ${got} patches from the synth` + (r.failed.length ? `; no clean answer for ${r.failed.map(num).join(" ")}` : ""));
+  } catch (e) {
+    log(e.message === "cancelled" ? "bank read stopped" : `read failed: ${e.message}`);
+  }
+  $("midiNote").textContent = MIDI_NOTE;
+  sendState = null;
+  ready();
+};
+$("restoreBank").onclick = async () => {
+  if (!(link.demo || link.inp)) {
+    log("Restore needs a MIDI input to check each patch: pick the port the synth's MIDI OUT is connected to.");
+    return;
+  }
+  if (!confirm("Write all 100 patches from the app into the synth?\nEverything in the synth's bank is replaced, one patch at a time, and each is read back to check it (about 10 seconds).\nMemory Protect must be OFF and the synth in normal play or edit mode (not TAPE).\nTip: Read bank and Save bank first if you want a copy of what the synth holds now.\n\nContinue?")) return;
+  syncRun++;
+  sendState = {};
+  $("restoreBank").disabled = true;
+  try {
+    const r = await restoreBank(link, state.bank, { state: sendState, onProgress: (s) => {
+      $("midiNote").textContent = `restoring patch ${num(s)} of ${NPAT}\u2026`;
+    } });
+    if (r.stoppedAt < 0) {
+      state.edited = /* @__PURE__ */ new Set();
+      [...pats.children].forEach((_, n) => tile(n));
+      resyncWork();
+      log(`bank restored: all ${NPAT} patches written and checked. Select a patch on the synth to hear the new data.`);
+      $("bankNote").textContent = "Bank restored to the synth, every patch checked.";
+    } else {
+      log(`restore stopped at patch ${num(r.stoppedAt)}: ${r.stoppedAt} patches were written and checked, then patch ${num(r.stoppedAt)} did not read back the same. Is Memory Protect off? The synth now holds a mix of old and new patches.`);
+      $("bankNote").textContent = `Restore stopped at patch ${num(r.stoppedAt)}. The synth holds a mix of old and new patches.`;
+    }
+  } catch (e) {
+    log(e.message === "cancelled" ? "restore stopped: the synth now holds a mix of old and new patches" : `restore failed: ${e.message}`);
+  }
+  $("midiNote").textContent = MIDI_NOTE;
+  sendState = null;
+  ready();
+};
+var sameP = (a, b) => a.v.every((x, i) => x === b.v[i]) && a.nameBytes.every((x, i) => x === b.nameBytes[i]);
+var isEdited = () => !sameP(state.work, state.base);
+var workLabel = () => state.kind === "slot" ? `patch ${num(state.ref)}` : state.kind === "scratch" ? "scratchpad patch" : state.kind === "library" ? "library patch" : "working patch";
+function updateTag() {
+  const cap = $("patCap");
+  cap.textContent = state.kind === "slot" ? `Working patch \xB7 from slot ${num(state.ref)}` : state.kind === "scratch" ? "Working patch \xB7 from the scratchpad" : state.kind === "library" ? "Working patch \xB7 from the library" : "Working patch";
+  if (isEdited()) {
+    const s = document.createElement("span");
+    s.className = "edited";
+    s.textContent = "EDITED";
+    s.title = "Changed since it was loaded. Save as patch puts it in a slot; Save (scratchpad) keeps it for later.";
+    cap.append(s);
+  }
+}
+var WK = "vx90rx.work";
+var plain = (p) => ({ v: Array.from(p.v), nameBytes: Array.from(p.nameBytes) });
+var fromPlain = (o) => ({ v: Uint8Array.from(o.v), nameBytes: Uint8Array.from(o.nameBytes) });
+var validPlain = (o) => o && Array.isArray(o.v) && o.v.length === NVAL && Array.isArray(o.nameBytes) && o.nameBytes.length === NAMELEN && [...o.v, ...o.nameBytes].every((x) => Number.isInteger(x) && x >= 0 && x < 128);
+function saveWork() {
+  try {
+    localStorage.setItem(WK, JSON.stringify({ kind: state.kind, ref: state.ref, work: plain(state.work), base: plain(state.base) }));
+  } catch {
+  }
+}
+function restoreWork() {
+  try {
+    const o = JSON.parse(localStorage.getItem(WK));
+    if (!o || !validPlain(o.work) || !validPlain(o.base)) return false;
+    state.work = fromPlain(o.work);
+    state.base = fromPlain(o.base);
+    state.kind = o.kind === "scratch" || o.kind === "library" ? o.kind : "slot";
+    state.ref = state.kind === "slot" ? Math.max(0, Math.min(NPAT - 1, +o.ref | 0)) : o.ref;
+    if (state.kind === "slot") state.sel = state.ref;
+    return true;
+  } catch {
+    return false;
+  }
+}
+function loadWork(pt, kind, ref, { send = true } = {}) {
+  state.work = clonePatch(pt);
+  state.base = clonePatch(pt);
+  state.kind = kind;
+  state.ref = ref;
+  histReset();
+  saveWork();
+  refresh();
+  if (send && link.connected) sendPatchNow();
+}
+function resyncWork() {
+  if (state.kind === "slot" && !isEdited()) loadWork(state.bank[state.ref], "slot", state.ref, { send: false });
+  else refresh();
+}
+var syncRun = 0;
+async function syncEdited() {
+  if (!(link.connected && (link.demo || link.inp)) || sendState) return;
+  const run = ++syncRun;
+  await sleep(link.demo ? 0 : 300);
+  for (const n of [...state.edited].sort((x, y) => x - y)) {
+    if (run !== syncRun || sendState) return;
+    const pt = state.bank[n];
+    link.send(storePatch(n, pt));
+    await sleep(link.demo ? 0 : 60);
+    try {
+      const r = await readSlot(link, n);
+      if (run !== syncRun) return;
+      if (r.v.every((x, i) => x === (pt.v[i] & 127)) && r.nameBytes.every((x, i) => x === (pt.nameBytes[i] & 127))) {
+        state.edited.delete(n);
+        tile(n);
+        log(`slot ${num(n)} updated on the synth and checked`);
+      } else {
+        log(`slot ${num(n)}: the synth holds something different. Is Memory Protect off? It keeps its red dot.`);
+        return;
+      }
+    } catch (e) {
+      log(`slot ${num(n)}: could not check it on the synth (${e.message}). It keeps its red dot.`);
+      return;
+    }
+  }
+  save();
+}
+var SP = "vx90rx.scratch";
+function spPersist() {
+  try {
+    localStorage.setItem(SP, JSON.stringify(state.scratch.map((e) => ({ id: e.id, ...plain(e) }))));
+  } catch {
+  }
+}
+function spLoad() {
+  try {
+    const a = JSON.parse(localStorage.getItem(SP));
+    if (Array.isArray(a)) state.scratch = a.filter(validPlain).map((e, n) => ({ id: e.id || `s${Date.now()}${n}`, ...fromPlain(e) }));
+  } catch {
+  }
+}
+function spRender() {
+  const box = $("spList");
+  box.textContent = "";
+  if (!state.scratch.length) {
+    const s = document.createElement("span");
+    s.className = "hint";
+    s.textContent = "Nothing here yet. Save a sound to come back to, then put it in a slot or delete it.";
+    box.append(s);
+    return;
+  }
+  for (const e of state.scratch) {
+    const c = document.createElement("span"), ld = document.createElement("button"), pl = document.createElement("button"), x = document.createElement("button");
+    c.className = "chip";
+    ld.textContent = nameOf(e) || "(blank)";
+    ld.title = "Load into the editor and send to the synth";
+    ld.onclick = () => spLoadChip(e);
+    pl.textContent = "+";
+    pl.className = "chipx";
+    pl.title = "Put in a slot: load it and open Save as patch";
+    pl.setAttribute("aria-label", "Put " + nameOf(e) + " in a slot");
+    pl.onclick = () => {
+      spLoadChip(e);
+      openStoreBar();
+    };
+    x.textContent = "\xD7";
+    x.className = "chipx";
+    x.title = "Delete from the scratchpad";
+    x.setAttribute("aria-label", "Delete " + nameOf(e) + " from the scratchpad");
+    x.onclick = () => {
+      state.scratch = state.scratch.filter((q) => q !== e);
+      spPersist();
+      spRender();
+      log(`deleted "${nameOf(e)}" from the scratchpad`);
+    };
+    c.append(ld, pl, x);
+    box.append(c);
+  }
+}
+function spLoadChip(e) {
+  if (isEdited()) pushUndo();
+  loadWork(e, "scratch", e.id);
+  log(`loaded "${nameOf(e)}" from the scratchpad`);
+}
+$("spSave").onclick = () => {
+  const pt = clonePatch(state.work), name = nameOf(pt) || "UNNAMED", old = state.scratch.find((e) => nameOf(e) === name);
+  if (old) {
+    old.v = pt.v;
+    old.nameBytes = pt.nameBytes;
+    state.kind = "scratch";
+    state.ref = old.id;
+  } else {
+    const e = { id: `s${Date.now()}`, v: pt.v, nameBytes: pt.nameBytes };
+    state.scratch.push(e);
+    state.kind = "scratch";
+    state.ref = e.id;
+  }
+  state.base = clonePatch(pt);
+  saveWork();
+  spPersist();
+  spRender();
+  updateTag();
+  refresh();
+  log(`saved "${name}" to the scratchpad${old ? " (replaced the one with that name)" : ""}`);
+};
+$("spExport").onclick = () => {
+  if (!state.scratch.length) {
+    log("the scratchpad is empty");
+    return;
+  }
+  download("vx90rx-scratchpad.json", JSON.stringify({ format: "vx90rx-scratchpad", version: 1, patches: state.scratch.map((e) => ({ name: nameOf(e), ...plain(e) })) }, null, 1));
+  log(`scratchpad exported (${state.scratch.length})`);
+};
+$("spImport").onclick = () => $("fileScratch").click();
+$("fileScratch").onchange = async () => {
+  const f = $("fileScratch").files[0];
+  $("fileScratch").value = "";
+  if (!f) return;
+  try {
+    const o = JSON.parse(await f.text());
+    if (!o || o.format !== "vx90rx-scratchpad" || !Array.isArray(o.patches)) throw new Error("this is not a VX90rx scratchpad file");
+    let add = 0, skip = 0;
+    for (const q of o.patches) {
+      if (!validPlain(q)) {
+        skip++;
+        continue;
+      }
+      const e = { id: `s${Date.now()}${add}`, ...fromPlain(q) };
+      if (state.scratch.some((x) => sameP(x, e))) {
+        skip++;
+        continue;
+      }
+      state.scratch.push(e);
+      add++;
+    }
+    spPersist();
+    spRender();
+    log(`scratchpad import: ${add} added${skip ? `, ${skip} skipped (already there or not valid)` : ""}`);
+  } catch (e) {
+    log(`scratchpad import: ${e.message}`);
+  }
+};
+function openStoreBar() {
+  const sel = $("storeSlot");
+  sel.textContent = "";
+  state.bank.forEach((p, n) => sel.append(new Option(`${num(n)}  ${nameOf(p) || "(blank)"}`, n)));
+  sel.value = state.kind === "slot" ? state.ref : state.sel;
+  $("storeBar").hidden = false;
+  storeWarn();
+}
+function storeWarn() {
+  const n = +$("storeSlot").value, can = link.connected && (link.demo || link.inp);
+  $("storeWarn").textContent = can ? `Replaces "${nameOf(state.bank[n]) || "blank"}" in slot ${num(n)} on the unit (Memory Protect must be off), then reads it back to check.${state.edited.has(n) ? " The app's copy of that slot differs from the unit." : ""}` : link.connected ? "No MIDI input is selected, so the unit cannot be checked: the patch is sent and the slot keeps a red dot." : "Not connected: this changes the app's bank only, and the slot gets a red dot until it is stored.";
+}
+$("saveAs").onclick = () => {
+  if ($("storeBar").hidden) openStoreBar();
+  else $("storeBar").hidden = true;
+};
+$("storeSlot").onchange = storeWarn;
+$("storeCancel").onclick = () => {
+  $("storeBar").hidden = true;
+};
+$("storeGo").onclick = async () => {
+  const n = +$("storeSlot").value, pt = clonePatch(state.work), can = link.connected && (link.demo || link.inp);
+  let stored = false;
+  if (link.connected) {
+    link.send(storePatch(n, pt));
+    log(`patch sent to slot ${num(n)} as a store message`);
+    if (can) {
+      await sleep(link.demo ? 0 : 200);
+      try {
+        const r = await readSlot(link, n);
+        if (!(r.v.every((x, i) => x === (pt.v[i] & 127)) && r.nameBytes.every((x, i) => x === (pt.nameBytes[i] & 127)))) {
+          log(`slot ${num(n)}: the synth answered with different data. Is Memory Protect off? The app's slot was not changed.`);
+          return;
+        }
+        stored = true;
+      } catch (e) {
+        log(`slot ${num(n)}: could not read it back (${e.message}). The app's slot was not changed.`);
+        return;
+      }
+    }
+  }
+  pushUndo();
+  state.bank[n] = pt;
+  if (stored) state.edited.delete(n);
+  else state.edited.add(n);
+  state.sel = n;
+  state.kind = "slot";
+  state.ref = n;
+  state.base = clonePatch(pt);
+  $("storeBar").hidden = true;
+  renderPats();
+  refresh();
+  save();
+  saveWork();
+  log(stored ? `saved as patch ${num(n)} and checked: the synth holds exactly what was sent` : `saved as patch ${num(n)} in the app only (red dot)`);
+};
+var LK = "vx90rx.library";
+state.library = [];
+function libPersist() {
+  try {
+    localStorage.setItem(LK, JSON.stringify(state.library.map((e) => ({ id: e.id, tags: e.tags, added: e.added, ...plain(e) }))));
+  } catch {
+    log("the library could not be saved in this browser: use Export to keep a copy");
+  }
+}
+function libLoad() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(LK));
+    if (Array.isArray(arr)) state.library = arr.filter(validPlain).map((e, n) => ({ id: e.id || `l${Date.now()}${n}`, tags: Array.isArray(e.tags) ? e.tags.map(String) : [], added: +e.added || 0, ...fromPlain(e) }));
+  } catch {
+  }
+}
+var parseTags = (s) => [...new Set(String(s).split(",").map((x) => x.trim().toLowerCase()).filter(Boolean))];
+var libSel = null;
+function libView() {
+  const q = $("libSearch").value.trim().toLowerCase(), tag = $("libTag").value;
+  let arr = state.library.filter((e) => (!tag || e.tags.includes(tag)) && (!q || (nameOf(e) + " " + e.tags.join(" ")).toLowerCase().includes(q)));
+  arr = $("libSort").value === "new" ? arr.sort((x, y) => y.added - x.added) : arr.sort((x, y) => nameOf(x).localeCompare(nameOf(y)));
+  return arr;
+}
+function libRender() {
+  const tagSel = $("libTag"), keep = tagSel.value, tags = [...new Set(state.library.flatMap((e) => e.tags))].sort();
+  tagSel.textContent = "";
+  tagSel.append(new Option("All tags", ""));
+  for (const t of tags) tagSel.append(new Option(t, t));
+  tagSel.value = tags.includes(keep) ? keep : "";
+  const box = $("libList");
+  box.textContent = "";
+  const view = libView();
+  $("libCount").textContent = state.library.length ? view.length === state.library.length ? `${state.library.length} patches` : `${view.length} of ${state.library.length}` : "";
+  for (const e of view) {
+    const d = document.createElement("div");
+    d.className = "pat lib" + (libSel === e.id ? " sel" : "");
+    d.tabIndex = 0;
+    d.setAttribute("role", "button");
+    d.draggable = true;
+    d.innerHTML = '<span class="nm"></span><span class="tg"></span>';
+    d.querySelector(".nm").textContent = nameOf(e) || "(blank)";
+    d.querySelector(".tg").textContent = e.tags.slice(0, 2).join(" ");
+    d.title = `${nameOf(e)}${e.tags.length ? " \xB7 " + e.tags.join(", ") : ""}. Click to load; drag onto a slot to put it there.`;
+    d.onclick = () => libPick(e);
+    d.onkeydown = (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        libPick(e);
+      }
+    };
+    d.ondragstart = (ev) => {
+      dragLib = e;
+      d.classList.add("ghost");
+      ev.dataTransfer.effectAllowed = "copy";
+      ev.dataTransfer.setData("text/plain", "lib:" + e.id);
+    };
+    d.ondragend = () => {
+      dragLib = null;
+      d.classList.remove("ghost");
+    };
+    box.append(d);
+  }
+  const sel = state.library.find((e) => e.id === libSel);
+  $("libSel").hidden = !sel;
+  if (sel) {
+    $("libSelName").textContent = nameOf(sel);
+    if (document.activeElement !== $("libTags")) $("libTags").value = sel.tags.join(", ");
+  }
+}
+function libPick(e) {
+  libSel = e.id;
+  if (isEdited()) pushUndo();
+  loadWork(e, "library", e.id);
+  libRender();
+  log(`loaded "${nameOf(e)}" from the library`);
+}
+function libAddPatch(pt, tags = []) {
+  if (state.library.some((e) => sameP(e, pt))) return false;
+  state.library.push({ id: `l${Date.now()}${state.library.length}`, tags, added: Date.now(), v: Uint8Array.from(pt.v), nameBytes: Uint8Array.from(pt.nameBytes) });
+  return true;
+}
+function libToSlot(e, n) {
+  pushUndo();
+  state.bank[n] = clonePatch(e);
+  state.edited.add(n);
+  tile(n);
+  save();
+  if (state.ref === n && state.kind === "slot") loadWork(e, "slot", n);
+  else if (state.sel === n && state.kind === "slot") loadWork(e, "slot", n);
+  log(`"${nameOf(e)}" from the library put in slot ${num(n)}`);
+  syncEdited();
+}
+["libSearch", "libTag", "libSort"].forEach((id) => {
+  $(id).oninput = libRender;
+});
+$("libAdd").onclick = () => {
+  const ok = libAddPatch(state.work);
+  libPersist();
+  libRender();
+  log(ok ? `added "${nameOf(state.work)}" to the library` : "that patch is already in the library");
+  if (ok) $("libBox").open = true;
+};
+$("libAddBank").onclick = () => {
+  const init = makePatch("INIT");
+  let add = 0;
+  for (const pt of state.bank) {
+    if (sameP(pt, init)) continue;
+    if (libAddPatch(pt)) add++;
+  }
+  libPersist();
+  libRender();
+  log(`added ${add} patches from the bank to the library`);
+  $("libBox").open = true;
+};
+$("libTags").onchange = () => {
+  const e = state.library.find((x) => x.id === libSel);
+  if (!e) return;
+  e.tags = parseTags($("libTags").value);
+  libPersist();
+  libRender();
+};
+$("libDel").onclick = () => {
+  const e = state.library.find((x) => x.id === libSel);
+  if (!e) return;
+  state.library = state.library.filter((x) => x !== e);
+  libSel = null;
+  libPersist();
+  libRender();
+  log(`removed "${nameOf(e)}" from the library`);
+};
+$("libExport").onclick = () => {
+  if (!state.library.length) {
+    log("the library is empty");
+    return;
+  }
+  download("vx90rx-library.json", JSON.stringify({ format: "vx90rx-library", version: 1, patches: state.library.map((e) => ({ name: nameOf(e), tags: e.tags, ...plain(e) })) }, null, 1));
+  log(`library exported (${state.library.length} patches)`);
+};
+$("libImport").onclick = () => $("fileLib").click();
+$("fileLib").onchange = async () => {
+  const f = $("fileLib").files[0];
+  $("fileLib").value = "";
+  if (!f) return;
+  try {
+    const o = JSON.parse(await f.text());
+    if (!o || o.format !== "vx90rx-library" || !Array.isArray(o.patches)) throw new Error("this is not a VX90rx library file");
+    let add = 0, skip = 0;
+    for (const q of o.patches) {
+      if (!validPlain(q)) {
+        skip++;
+        continue;
+      }
+      if (libAddPatch(fromPlain(q), Array.isArray(q.tags) ? parseTags(q.tags.join(",")) : [])) add++;
+      else skip++;
+    }
+    libPersist();
+    libRender();
+    log(`library import: ${add} added${skip ? `, ${skip} skipped (already there or not valid)` : ""}`);
+  } catch (e) {
+    log(`library import: ${e.message}`);
+  }
+};
+var libBoxEl = $("libBox").parentElement;
+libBoxEl.ondragover = (e) => {
+  if (dragFrom >= 0) {
+    e.preventDefault();
+    $("libBox").classList.add("dropok");
+  }
+};
+libBoxEl.ondragleave = () => $("libBox").classList.remove("dropok");
+libBoxEl.ondrop = (e) => {
+  $("libBox").classList.remove("dropok");
+  if (dragFrom < 0) return;
+  e.preventDefault();
+  const pt = state.bank[dragFrom];
+  const ok = libAddPatch(pt);
+  libPersist();
+  libRender();
+  $("libBox").open = true;
+  log(ok ? `added "${nameOf(pt)}" to the library` : "that patch is already in the library");
+  dragFrom = -1;
+};
+buildEditor();
+placeLfoTrigger();
+refreshLocks();
+histButtons();
+restore();
+spLoad();
+libLoad();
+if (!restoreWork()) {
+  state.work = clonePatch(state.bank[state.sel]);
+  state.base = clonePatch(state.work);
+  state.kind = "slot";
+  state.ref = state.sel;
+}
+renderPats();
+refresh();
+spRender();
+libRender();
+ready();
+window.__vx = { state, link, M: model_exports };
+document.addEventListener("click", (e) => {
+  const s = e.target.closest?.("button")?.querySelector("svg.dice");
+  if (!s) return;
+  s.classList.remove("roll");
+  void s.getBoundingClientRect();
+  s.classList.add("roll");
+});
+document.addEventListener("animationend", (e) => e.target.classList?.remove("roll"), true);
+
+</script>
+<script>
+// Offline use: an installed copy opens from its saved version (sw.js, only when served over https).
+try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/claude\.ai$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+</script>
+<script>
+// Install offer: an Install app button when the browser offers it, and a bar when the page is opened with #install (the link on opt-fx.com).
+(function () {
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ua = navigator.userAgent, safari = /Safari\//.test(ua) && !/Chrome|Chromium|Edg\//.test(ua), firefox = /Firefox\//.test(ua);
+  const btn = document.getElementById('installBtn'), bar = document.getElementById('installBar'), barBtn = document.getElementById('installBarBtn'), hint = document.getElementById('installHint');
+  const intro = 'Its own window and Dock icon, and it opens without a connection.', safariHint = 'In Safari, choose File > Add to Dock.';
+  const wanted = location.hash === '#install' && !standalone;
+  let deferred = null;
+  const hideAll = () => { btn.classList.remove('show'); bar.classList.remove('show'); };
+  const install = async () => {
+    if (deferred) { deferred.prompt(); window.earlyInstall = null; const { outcome } = await deferred.userChoice; deferred = null; btn.classList.remove('show'); if (outcome === 'accepted') hideAll(); }
+    else if (safari) { hint.textContent = safariHint; bar.classList.add('show'); barBtn.style.display = 'none'; }
+  };
+  btn.addEventListener('click', install); barBtn.addEventListener('click', install);
+  document.getElementById('installBarNo').addEventListener('click', () => { bar.classList.remove('show'); if (location.hash === '#install') history.replaceState(null, '', location.pathname + location.search); });
+  const offer = (e) => { deferred = e; btn.classList.add('show'); barBtn.style.display = ''; hint.textContent = intro; if (wanted) bar.classList.add('show'); };
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); offer(e); });
+  if (window.earlyInstall) offer(window.earlyInstall);
+  addEventListener('appinstalled', hideAll);
+  if (!standalone && safari) { btn.classList.add('show'); if (wanted) { hint.textContent = safariHint; barBtn.style.display = 'none'; bar.classList.add('show'); } }
+  if (wanted && !safari) setTimeout(async () => {
+    if (deferred) return;
+    let installed = false;
+    try { installed = !!(navigator.getInstalledRelatedApps && (await navigator.getInstalledRelatedApps()).length); } catch (e) {}
+    if (deferred) return;
+    hint.textContent = firefox ? 'Firefox can\u2019t install apps, or use Web MIDI. Open this page in Chrome or Edge.'
+      : installed ? 'It\u2019s already installed on this computer: open VX90rx from your Dock, Launchpad or Start menu.'
+      : 'If it\u2019s already installed, open it from your Dock or Launchpad. Otherwise use the install icon at the right of the address bar.';
+    barBtn.style.display = 'none'; bar.classList.add('show');
+  }, 2500);
+  // First launch of the installed app: a comfortable width (the page uses up to 1440 px), as tall as the screen allows.
+  try {
+    if (standalone && !localStorage.getItem('vx90rx_window_sized')) {
+      localStorage.setItem('vx90rx_window_sized', '1');
+      addEventListener('load', () => setTimeout(() => {
+        const frameW = outerWidth - innerWidth;
+        const w = Math.min(screen.availWidth, 1440 + frameW);
+        const h = screen.availHeight - Math.max(0, screenY - (screen.availTop || 0)); // from the window's top edge to the bottom of the screen
+        if (Math.abs(w - outerWidth) > 10 || Math.abs(h - outerHeight) > 10) resizeTo(w, h);
+      }, 100));
+    }
+  } catch (e) {}
+})();
+</script>
+<script>
+// "A new version is ready" bar. The installed app opens instantly from its saved copy; a few seconds later this checks
+// the site for a newer build. If there is one it saves it (so Reload shows it at once) and offers Reload or Later.
+(function () {
+  const NAME = 'VX90rx', PREFIX = 'vx90rx-', ACCENT = '#d9cfae', INK = '#17181b';
+  const ver = document.querySelector('.ver');
+  const current = ver ? +((ver.title || '').replace(/\D/g, '')) : 0;
+  let shown = false, last = 0;
+  async function check() {
+    if (shown || !current || !('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
+    last = Date.now();
+    try {
+      const r = await fetch('./?latest=' + Date.now(), { cache: 'no-store' });   // the query keeps the service worker's saved copy out of it
+      if (!r.ok) return;
+      const html = await r.text();
+      const m = html.match(/class="ver" title="Build (\d+)">([^<]*)</);
+      if (!m || +m[1] <= current) return;
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(k => k.startsWith(PREFIX) && !k.endsWith('fonts')).map(async k =>
+        (await caches.open(k)).put('./index.html', new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }))));
+      show(m[2], m[1]);
+    } catch (e) {}
+  }
+  function show(v, b) {
+    shown = true;
+    const bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;' +
+      'max-width:calc(100vw - 32px);box-sizing:border-box;padding:10px 12px 10px 16px;border-radius:10px;background:#1d1f23;color:#e6e8eb;' +
+      'border:1px solid ' + ACCENT + ';box-shadow:0 8px 30px rgba(0,0,0,.45);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif';
+    const msg = document.createElement('span');
+    msg.textContent = 'A new version of ' + NAME + ' is ready (' + v + ', build ' + b + ').';
+    const btn = (label, primary) => {
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = label;
+      x.style.cssText = 'font:inherit;font-weight:600;cursor:pointer;border-radius:7px;padding:6px 12px;white-space:nowrap;border:1px solid ' +
+        (primary ? ACCENT + ';background:' + ACCENT + ';color:' + INK : '#3a3d43;background:transparent;color:#c7cbd1');
+      return x;
+    };
+    const reload = btn('Reload', true), later = btn('Later', false);
+    reload.onclick = () => location.reload();
+    later.onclick = () => bar.remove();
+    bar.append(msg, reload, later);
+    document.body.append(bar);
+  }
+  addEventListener('load', () => setTimeout(check, 3000));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - last > 30 * 60e3) check(); });
+})();
+</script>
+<script id="whatsnew-data" type="application/json" data-app="VX90rx" data-key="vx90rx_whatsnew" data-legacy="vx90rx_build" data-accent="#d9cfae">
+[
+  {
+    "build": 46,
+    "version": "v0.1",
+    "date": "28 Dec 2026",
+    "items": [
+      "First public release. It works as an installable app that opens offline, and shows what changed after each update."
+    ]
+  }
+]
+</script>
+<script>
+// What's new on update (shared by the OPT apps). Shows the entries newer than the build last seen, once, on the first
+// launch of a new build. Says nothing on a first install. A "What's new" link beside the version label reopens the list.
+(function () {
+  const data = document.getElementById('whatsnew-data');
+  const ver = document.querySelector('.ver');
+  if (!data || !ver) return;
+  let entries = [];
+  try { entries = JSON.parse(data.textContent).sort((a, b) => b.build - a.build); } catch (e) { return; }
+  const app = data.dataset.app || 'this app', key = data.dataset.key, legacy = data.dataset.legacy, accent = data.dataset.accent || '#d8cca6';
+  const build = Number((ver.title.match(/\d+/) || [0])[0]);
+  if (!build) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .wn-link { color: inherit; opacity: .6; text-decoration: none; cursor: pointer; background: none; border: 0; font: inherit; letter-spacing: inherit; padding: 0; }
+    .wn-link:hover { opacity: 1; text-decoration: underline; }
+    dialog.wn { max-width: min(520px, calc(100vw - 32px)); max-height: min(640px, calc(100vh - 48px)); overflow: auto; padding: 22px 26px 18px; background: #1c1d20; color: #e9e6dd;
+      border: 1px solid #3b3d41; border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.6); color-scheme: dark; font: 13px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    dialog.wn::-webkit-scrollbar { width: 12px; background: #1c1d20; }
+    dialog.wn::-webkit-scrollbar-track { background: #1c1d20; }
+    dialog.wn::-webkit-scrollbar-thumb { background: #4a4d52; border-radius: 6px; border: 3px solid #1c1d20; }
+    dialog.wn::-webkit-scrollbar-thumb:hover { background: #666a70; }
+    dialog.wn::backdrop { background: rgba(0,0,0,.55); }
+    dialog.wn h2 { margin: 0 0 14px; font-size: 16px; font-weight: 600; color: ${accent}; letter-spacing: .02em; }
+    dialog.wn h3 { margin: 16px 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9c9a92; }
+    dialog.wn h3 span { font-weight: 400; text-transform: none; letter-spacing: 0; margin-left: 8px; }
+    dialog.wn ul { margin: 0; padding-left: 18px; }
+    dialog.wn li { margin: 0 0 5px; }
+    dialog.wn .wn-ok { margin-top: 18px; display: block; margin-left: auto; padding: 0 18px; height: 30px; line-height: 1; box-sizing: border-box; background: #2d2f33; color: #e9e6dd; border: 1px solid #4a4d52; border-radius: 6px; font: inherit; cursor: pointer; }
+    dialog.wn .wn-ok:hover { border-color: ${accent}; }`;
+  document.head.append(style);
+
+  function open(list, fresh) {
+    const d = document.createElement('dialog');
+    d.className = 'wn';
+    const h = document.createElement('h2');
+    h.textContent = fresh ? `${app} has been updated` : `What's new in ${app}`;
+    d.append(h);
+    for (const e of list) {
+      const t = document.createElement('h3');
+      t.textContent = e.version || `Build ${e.build}`;
+      if (e.date) { const s = document.createElement('span'); s.textContent = e.date; t.append(s); }
+      const ul = document.createElement('ul');
+      for (const it of e.items || []) { const li = document.createElement('li'); li.textContent = it; ul.append(li); }
+      d.append(t, ul);
+    }
+    const ok = document.createElement('button');
+    ok.className = 'wn-ok'; ok.textContent = 'Got it'; ok.onclick = () => d.close();
+    d.append(ok);
+    d.addEventListener('close', () => d.remove());
+    document.body.append(d);
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+
+  const link = document.createElement('button');
+  link.type = 'button'; link.className = 'wn-link'; link.textContent = "What's new";
+  link.title = 'What changed in each release';
+  link.onclick = () => open(entries.slice(0, 8), false);
+  ver.after(link);
+
+  try {
+    let seen = Number(localStorage.getItem(key)) || Number(localStorage.getItem(legacy)) || 0;
+    localStorage.setItem(key, String(build));
+    if (legacy) localStorage.setItem(legacy, String(build));
+    if (seen && seen < build) {
+      const fresh = entries.filter((e) => e.build > seen && e.build <= build);
+      if (fresh.length) setTimeout(() => open(fresh, true), 600);
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
